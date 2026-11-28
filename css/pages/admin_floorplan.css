@@ -1,0 +1,294 @@
+.fp-layout {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(280px,300px);
+    gap:20px;
+    align-items:start;
+    width:100%;
+    min-width:0
+}
+.fp-layout > .panel,
+.fp-layout > div {
+    min-width:0
+}
+.fp-toolbar {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    margin-bottom:14px
+}
+.fp-toolbar label {
+    font-size:13px;
+    color:var(--muted);
+    display:flex;
+    align-items:center;
+    gap:6px
+}
+.fp-msg {
+    padding:10px 14px;
+    border-radius:8px;
+    margin-bottom:14px;
+    font-size:14px;
+    display:none
+}
+.fp-msg.ok {
+    display:block;
+    background:#e4f4eb;
+    color:#1f6b3d
+}
+.fp-msg.err {
+    display:block;
+    background:#fee2e2;
+    color:#991b1b
+}
+.fp-msg.info {
+    display:block;
+    background:#fff7e6;
+    color:#7a5a12
+}
+.fp-dirty {
+    font-size:13px;
+    color:#b8893c;
+    font-weight:bold;
+    display:none
+}
+.plan-wrap {
+    position:relative;
+    margin:0 auto;
+    max-width:100%;
+    border-radius:10px;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid var(--border);
+    touch-action:none
+}
+.plan-stage {
+    position:absolute;
+    left:0;
+    top:0;
+    width:640px;
+    height:470px;
+    transform-origin:0 0;
+    background:#fff;
+    font-family:Arial,Helvetica,sans-serif;
+    user-select:none
+}
+.plan-stage * {
+    box-sizing:border-box
+}
+.plan-stage.grid::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    background-image:linear-gradient(#0000001a 1px,transparent 1px),linear-gradient(90deg,#0000001a 1px,transparent 1px);
+    background-size:10px 10px
+}
+/* Trang trí mặt bằng (giống booking.html) */
+.pl {
+    position:absolute
+}
+.pl-patio {
+    background:repeating-linear-gradient(90deg,#efe3da 0 6px,#e6d8ce 6px 7px)
+}
+.pl-floor {
+    background:repeating-linear-gradient(0deg,#ddd3c8 0 5px,#d2c7bb 5px 6px)
+}
+.pl-wc {
+    background:conic-gradient(#e9ecec 25%,#fff 0 50%,#e9ecec 0 75%,#fff 0) 0 0/11px 11px;
+    border:3px solid #2b2b2b
+}
+.pl-stool {
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:#58b7b1;
+    border:2px solid #3f938e
+}
+.pl-wall {
+    background:#2b2b2b
+}
+.pl-counter {
+    background:#2c3f57;
+    border-radius:0 0 48px 48px;
+    border:3px solid #1c2a3b
+}
+.pl-counter i {
+    position:absolute;
+    left:14px;
+    right:14px;
+    top:10px;
+    bottom:16px;
+    background:#fff;
+    border-radius:0 0 34px 34px
+}
+.pl-label {
+    position:absolute;
+    font-size:10px;
+    letter-spacing:1.4px;
+    font-weight:bold;
+    color:#6b6258;
+    text-transform:uppercase;
+    pointer-events:none
+}
+.pl-sofa {
+    background:#58b7b1;
+    border:2px solid #3f938e;
+    border-radius:6px
+}
+.pl-tree {
+    border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,#6fae55,#3f8a3c 70%,#2f6e2f);
+    box-shadow:0 2px 3px #0003
+}
+.pl-shrub {
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,#8bc46a,#4c964a);
+    border:1px solid #3b7d3a
+}
+/* Bàn */
+.tb {
+    position:absolute;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    font:bold 11px Arial,sans-serif;
+    color:#302820;
+    background:#fff;
+    border:2px solid #b5ae9f;
+    cursor:grab;
+    box-shadow:0 2px 0 #aaa395;
+    z-index:3;
+    touch-action:none
+}
+.tb.square {
+    border-radius:5px
+}
+.tb.round {
+    border-radius:50%
+}
+.tb.bar {
+    border-radius:14px;
+    background:#58b7b1;
+    border-color:#3f938e;
+    color:#fff
+}
+.tb .ch {
+    position:absolute;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#b69a79;
+    border:1.5px solid #8d7455;
+    pointer-events:none
+}
+.tb.dragging {
+    cursor:grabbing;
+    z-index:9;
+    box-shadow:0 6px 12px #0004
+}
+.tb.selected {
+    background:#ffe3a1;
+    border-color:var(--gold);
+    box-shadow:0 0 0 4px #b8893c66;
+    color:#5e421b;
+    z-index:8
+}
+.tb.maintenance {
+    background:repeating-linear-gradient(45deg,#e8e0c8 0 6px,#fff 6px 12px);
+    border-style:dashed
+}
+.tb.hidden-t {
+    opacity:.35;
+    border-style:dotted
+}
+.tb:focus-visible {
+    outline:3px solid #3b2a20;
+    outline-offset:2px
+}
+/* Bảng thuộc tính */
+.fp-panel .form-group {
+    margin-bottom:12px
+}
+.fp-panel label {
+    font-size:13px;
+    display:block;
+    margin-bottom:4px
+}
+.fp-actions {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:6px
+}
+.fp-empty {
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.6
+}
+.fp-list {
+    max-height:260px;
+    overflow:auto;
+    font-size:13px
+}
+.fp-list button {
+    display:flex;
+    justify-content:space-between;
+    width:100%;
+    padding:7px 9px;
+    border:0;
+    background:none;
+    cursor:pointer;
+    border-radius:6px;
+    text-align:left
+}
+.fp-list button:hover {
+    background:#f3ede4
+}
+.fp-list button.on {
+    background:#ffe3a1
+}
+.fp-tag {
+    font-size:11px;
+    padding:2px 7px;
+    border-radius:10px;
+    background:#eee;
+    color:#666
+}
+.fp-legend {
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-top:12px;
+    font-size:13px;
+    color:var(--muted)
+}
+@media (max-width:1100px) {
+    .fp-layout {
+        grid-template-columns:1fr
+    }
+}
+
+@media (max-width:1100px) {
+    .fp-layout { grid-template-columns:minmax(0,1fr); }
+    .plan-wrap { margin-left:auto; margin-right:auto; }
+}
+
+/* Công cụ tải ảnh mặt bằng và tạo bàn */
+.fp-create-option{display:flex;align-items:center;gap:6px}
+.fp-create-option .select{min-width:95px;padding:7px 9px;font-size:13px}
+.fp-upload-label{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px dashed var(--gold);border-radius:8px;background:#fffaf1;cursor:pointer}
+.fp-upload-label input{max-width:190px;font-size:12px}
+#btnRemoveFloorImage{padding:8px 12px;font-size:13px}
+@media(max-width:650px){
+ .fp-toolbar{align-items:stretch}
+ .fp-create-option,.fp-upload-label{flex-wrap:wrap}
+ .fp-upload-label input{max-width:100%;width:100%}
+}
+
+/* Tùy chọn ẩn/hiện ghế quanh bàn tròn trên sơ đồ */
+.plan-stage.hide-chairs .tb .ch { display:none !important; }

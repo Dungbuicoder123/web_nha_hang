@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Chi tiết món ăn | The Riverside
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/pages/food-detail.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container nav">
+    <a class="logo" href="index.html">
+     The Riverside
+     <small>
+      RESTAURANT
+     </small>
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Trang chủ
+     </a>
+     <a href="menu.html">
+      Thực đơn
+     </a>
+     <a href="search.html">
+      Tìm kiếm
+     </a>
+     <a href="booking.html">
+      Đặt bàn
+     </a>
+     <a href="profile.html">
+      Tài khoản
+     </a>
+    </nav>
+    <div class="nav-btn">
+     <a class="btn btn-gold" href="register.php">
+      Đăng ký
+     </a>
+     <a class="btn btn-outline" href="login.php">
+      Đăng nhập
+     </a>
+    </div>
+   </div>
+  </header>
+  <main class="section">
+   <div class="container">
+    <p>
+     <a class="text-link" href="menu.html">
+      ← Quay lại thực đơn
+     </a>
+    </p>
+    <p class="detail-state" id="detailMessage" role="status">
+     Đang tải thông tin món ăn...
+    </p>
+    <section class="detail" hidden="" id="foodDetail">
+     <img alt="" class="detail-img" id="detailImage" src="uploads/foods/monchinh.jpg"/>
+     <div>
+      <span class="eyebrow" id="detailCategory">
+       Món ăn
+      </span>
+      <h1 id="detailName">
+      </h1>
+      <div class="big-price" id="detailPrice">
+      </div>
+      <span class="detail-status" id="detailStatus">
+      </span>
+      <p class="detail-description" id="detailDescription">
+      </p>
+      <section class="rating-panel" aria-labelledby="ratingTitle">
+       <h2 id="ratingTitle">Đánh giá món ăn</h2>
+       <p id="ratingSummary" class="food-rating-summary">Đang tải đánh giá...</p>
+       <div class="rating-form">
+        <label for="ratingStars">Mức độ hài lòng của anh:</label>
+        <div class="rating-stars" id="ratingStars" role="radiogroup" aria-label="Chọn số sao">
+         <button type="button" data-rating="1" aria-label="1 sao">★</button>
+         <button type="button" data-rating="2" aria-label="2 sao">★</button>
+         <button type="button" data-rating="3" aria-label="3 sao">★</button>
+         <button type="button" data-rating="4" aria-label="4 sao">★</button>
+         <button type="button" data-rating="5" aria-label="5 sao">★</button>
+        </div>
+        <textarea id="ratingComment" maxlength="1000" placeholder="Chia sẻ cảm nhận của anh về món ăn (không bắt buộc)"></textarea>
+        <button class="btn btn-gold" id="submitRating" type="button">Gửi đánh giá</button>
+        <p id="ratingMessage" role="status" aria-live="polite"></p>
+       </div>
+       <div id="ratingReviews" class="rating-reviews"></div>
+      </section>
+      <div class="qty">
+       <label for="detailQuantity">
+        Số lượng:
+       </label>
+       <input class="input" id="detailQuantity" max="99" min="1" type="number" value="1"/>
+      </div>
+      <div class="detail-actions">
+       <button class="btn btn-gold" id="detailOrderBtn" type="button">
+        Thêm vào giỏ hàng
+       </button>
+       <a class="btn btn-outline" href="booking.html">
+        Đặt bàn
+       </a>
+      </div>
+      <p id="orderMessage" role="status" style="margin-top:12px">
+      </p>
+     </div>
+    </section>
+   </div>
+  </main>
+  <footer class="footer">
+   <div class="container footer-grid">
+    <div>
+     <div class="logo" style="color:white">
+      The Riverside
+      <small>
+       RESTAURANT
+      </small>
+     </div>
+     <p>
+      Không gian ẩm thực hiện đại, phục vụ những món ăn được chọn lọc từ nguyên liệu tươi ngon.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Khám phá
+     </h3>
+     <p>
+      <a href="menu.html">
+       Thực đơn
+      </a>
+     </p>
+     <p>
+      <a href="booking.html">
+       Đặt bàn
+      </a>
+     </p>
+     <p>
+      <a href="search.html">
+       Tìm kiếm
+      </a>
+     </p>
+    </div>
+    <div>
+     <h3>
+      Liên hệ
+     </h3>
+     <p>
+      123 Nguyễn Văn Linh, TP.HCM
+     </p>
+     <p>
+      028 1234 5678
+     </p>
+    </div>
+    <div>
+     <h3>
+      Giờ mở cửa
+     </h3>
+     <p>
+      10:00 - 22:00
+     </p>
+     <p>
+      Tất cả các ngày trong tuần
+     </p>
+    </div>
+   </div>
+  </footer>
+  <a aria-label="Mở giỏ hàng" class="floating-cart" href="cart.html" id="floatingCart">
+   <span aria-hidden="true" class="cart-icon">
+    🛒
+   </span>
+   <span class="cart-label">
+    Giỏ hàng
+   </span>
+   <span class="cart-count" id="cartCount">
+    0
+   </span>
+  </a>
+  <script>
+   const money = n => new Intl.NumberFormat('vi-VN').format(Number(n) || 0) + 'đ';
+function imagePath(path){return path || 'uploads/foods/monchinh.jpg';}
+function updateCartCount(){
+  const cart = JSON.parse(localStorage.getItem('restaurantCart') || '[]');
+  document.getElementById('cartCount').textContent = cart.reduce((sum,item)=>sum+Number(item.quantity||0),0);
+}
+function showMessage(text){document.getElementById('detailMessage').textContent=text;document.getElementById('detailMessage').hidden=false;}
+function renderFood(food){
+  document.getElementById('detailMessage').hidden=true;
+  const section=document.getElementById('foodDetail'); section.hidden=false;
+  const image=document.getElementById('detailImage'); image.src=imagePath(food.image_path); image.alt=food.name || 'Hình món ăn';
+  image.onerror=()=>{image.onerror=null;image.src='uploads/foods/monchinh.jpg';};
+  document.getElementById('detailCategory').textContent=food.category || 'Chưa phân loại';
+  document.getElementById('detailName').textContent=food.name || 'Món ăn';
+  document.getElementById('detailPrice').textContent=money(food.price);
+  document.getElementById('detailDescription').textContent=food.description || 'Nhà hàng chưa cập nhật mô tả cho món ăn này.';
+  const status=document.getElementById('detailStatus');
+  if(food.status==='sold_out'){status.textContent='Hiện đã hết món';status.classList.add('sold-out');document.getElementById('detailOrderBtn').disabled=true;document.getElementById('detailOrderBtn').textContent='Hết món';}
+  else {status.textContent='Đang phục vụ';status.classList.remove('sold-out');}
+  document.getElementById('detailOrderBtn').dataset.foodId=food.id;
+  document.getElementById('detailOrderBtn').foodData=food;
+}
+
+let currentFoodId=null, selectedRating=0;
+const ratingButtons=[...document.querySelectorAll('#ratingStars button')];
+function setSelectedRating(value){
+ selectedRating=Number(value)||0;
+ ratingButtons.forEach(btn=>{const active=Number(btn.dataset.rating)<=selectedRating;btn.classList.toggle('selected',active);btn.setAttribute('aria-checked',String(Number(btn.dataset.rating)===selectedRating));});
+}
+ratingButtons.forEach(btn=>btn.addEventListener('click',()=>setSelectedRating(btn.dataset.rating)));
+async function loadRatings(foodId){
+ const summary=document.getElementById('ratingSummary'), reviews=document.getElementById('ratingReviews');
+ try{
+  const response=await fetch('backend/api/ratings.php?food_id='+encodeURIComponent(foodId),{cache:'no-store'});
+  const data=await response.json();if(!response.ok||!data.success)throw new Error(data.message||'Không tải được đánh giá');
+  const list=data.reviews||[];
+  const avg=Number(data.summary?.average_rating)||0, count=Number(data.summary?.rating_count)||0;
+  if(count){summary.textContent=`★ ${avg.toFixed(1)} / 5 · ${count} lượt đánh giá`;}
+  else summary.textContent='☆ Món ăn chưa có đánh giá. Hãy là người đầu tiên đánh giá!';
+  if(data.my_rating){setSelectedRating(data.my_rating.rating);document.getElementById('ratingComment').value=data.my_rating.comment||'';document.getElementById('submitRating').textContent='Cập nhật đánh giá';}
+  reviews.replaceChildren();
+  list.forEach(review=>{
+   const item=document.createElement('article');item.className='rating-review';
+   const heading=document.createElement('div');heading.className='rating-review-heading';
+   const name=document.createElement('strong');name.textContent=review.full_name||'Khách hàng';
+   const stars=document.createElement('span');stars.className='rating-review-stars';stars.textContent='★'.repeat(Number(review.rating))+'☆'.repeat(5-Number(review.rating));
+   heading.append(name,stars);
+   const comment=document.createElement('p');comment.textContent=review.comment||'Khách hàng không để lại nhận xét.';
+   const date=document.createElement('small');date.textContent=review.created_at||'';
+   item.append(heading,comment,date);reviews.append(item);
+  });
+ }catch(error){summary.textContent='Chưa thể tải đánh giá.';console.error(error);}
+}
+async function submitFoodRating(){
+ const message=document.getElementById('ratingMessage');
+ if(!selectedRating){message.textContent='Anh vui lòng chọn số sao trước khi gửi.';return;}
+ const button=document.getElementById('submitRating');button.disabled=true;message.textContent='Đang gửi đánh giá...';
+ try{
+  const response=await fetch('backend/api/ratings.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({food_id:currentFoodId,rating:selectedRating,comment:document.getElementById('ratingComment').value.trim()})});
+  const data=await response.json();
+  if(response.status===401&&data.login_required){window.location.href='login.php?return='+encodeURIComponent('food-detail.html?id='+currentFoodId);return;}
+  if(!response.ok||!data.success)throw new Error(data.message||'Không gửi được đánh giá.');
+  message.textContent=data.message;document.getElementById('submitRating').textContent='Cập nhật đánh giá';await loadRatings(currentFoodId);
+ }catch(error){message.textContent=error.message||'Đã xảy ra lỗi khi gửi đánh giá.';}
+ finally{button.disabled=false;}
+}
+document.getElementById('submitRating').addEventListener('click',submitFoodRating);
+
+async function loadFood(){
+  const id=new URLSearchParams(window.location.search).get('id');
+  if(!id || !/^\d+$/.test(id)){showMessage('Không xác định được món ăn. Anh hãy quay lại thực đơn và chọn món cần xem.');return;}
+  try{
+    const response=await fetch('backend/api/foods.php',{cache:'no-store'});
+    const result=await response.json();
+    if(!response.ok || !result.success) throw new Error(result.message || 'Không tải được dữ liệu món ăn.');
+    const food=(result.data||[]).find(item=>String(item.id)===String(id));
+    if(!food){showMessage('Không tìm thấy món ăn này hoặc món ăn hiện không được hiển thị.');return;}
+    document.title=food.name+' | The Riverside';
+    currentFoodId=food.id;renderFood(food);loadRatings(food.id);
+  }catch(error){console.error(error);showMessage('Không tải được chi tiết món ăn từ CSDL. Anh kiểm tra Apache, MySQL và backend/config/database.php nhé.');}
+}
+function orderDetailFood(){
+  const button=document.getElementById('detailOrderBtn'); const food=button.foodData;
+  if(!food || food.status==='sold_out') return;
+  const input=document.getElementById('detailQuantity'); const quantity=Math.max(1,Math.min(99,parseInt(input.value,10)||1)); input.value=quantity;
+  const cart=JSON.parse(localStorage.getItem('restaurantCart')||'[]');
+  const existing=cart.find(item=>String(item.id)===String(food.id) || (!item.id && item.name===food.name));
+  if(existing) existing.quantity=Number(existing.quantity||0)+quantity;
+  else cart.push({id:Number(food.id),name:food.name,price:Number(food.price),image:imagePath(food.image_path),quantity});
+  localStorage.setItem('restaurantCart',JSON.stringify(cart)); updateCartCount();
+  document.getElementById('orderMessage').textContent='Đã thêm '+quantity+' × '+food.name+' vào giỏ hàng.';
+  const source=document.getElementById('detailImage'),target=document.getElementById('floatingCart');
+  if(source && target){const flying=source.cloneNode(true),a=source.getBoundingClientRect(),b=target.getBoundingClientRect(),sx=a.left+a.width/2,sy=a.top+a.height/2,ex=b.left+b.width/2,ey=b.top+b.height/2,start=performance.now(),duration=700;flying.className='flying-food';Object.assign(flying.style,{left:sx+'px',top:sy+'px',width:'76px',height:'76px'});document.body.appendChild(flying);function animate(now){const p=Math.min((now-start)/duration,1),t=p*p*(3-2*p);flying.style.left=(sx+(ex-sx)*t)+'px';flying.style.top=(sy+(ey-sy)*t-130*4*t*(1-t))+'px';flying.style.width=(76*(1-.85*t))+'px';flying.style.height=(76*(1-.85*t))+'px';flying.style.opacity=String(1-.3*t);if(p<1)requestAnimationFrame(animate);else{flying.remove();target.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:300});}}requestAnimationFrame(animate);}
+}
+document.getElementById('detailOrderBtn').addEventListener('click',orderDetailFood);
+updateCartCount();loadFood();
+  </script>
+  <script src="js/auth.js">
+  </script>
+ </body>
+</html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Tài khoản | The Riverside
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/pages/profile.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container nav">
+    <a class="logo" href="index.html">
+     The Riverside
+     <small>
+      RESTAURANT
+     </small>
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Trang chủ
+     </a>
+     <a href="menu.html">
+      Thực đơn
+     </a>
+     <a href="search.html">
+      Tìm kiếm
+     </a>
+     <a href="booking.html">
+      Đặt bàn
+     </a>
+     <a href="profile.html">
+      Tài khoản
+     </a>
+    </nav>
+    <nav class="nav-btn">
+     <a class="btn btn-gold" href="register.php">
+      Đăng ký
+     </a>
+     <a class="btn btn-outline" href="login.php">
+      Đăng nhập
+     </a>
+    </nav>
+   </div>
+  </header>
+  <main class="section">
+   <div class="container">
+    <div class="profile">
+     <aside class="profile-menu">
+      <div class="profile-avatar">
+       <img alt="Ảnh đại diện" id="profileAvatar" src="uploads/foods/default-avatar.svg"/>
+      </div>
+      <h3 id="sidebarName">
+       Đang tải...
+      </h3>
+      <a class="active" href="#profileDetails" id="showProfileDetails">
+       Thông tin cá nhân
+      </a>
+      <a href="#orderHistory" id="showOrderHistory">
+       Lịch sử đơn
+      </a>
+      <a href="#bookingHistory" id="showBookingHistory">
+       Lịch sử đặt bàn
+      </a>
+      <a href="#changePassword" id="showChangePassword">
+       Đổi mật khẩu
+      </a>
+      <a href="#changeAvatar" id="showChangeAvatar">
+       Sửa ảnh đại diện
+      </a>
+      <a href="logout.php">
+       Đăng xuất
+      </a>
+     </aside>
+     <section class="profile-content">
+      <div class="profile-panel" id="profileDetails">
+       <h2>
+        Thông tin cá nhân
+       </h2>
+       <form id="profileForm" style="margin-top:24px">
+        <div class="form-row">
+         <div class="form-group">
+          <label for="fullName">
+           Họ tên
+          </label>
+          <input class="input" id="fullName" maxlength="100" name="full_name" required=""/>
+         </div>
+         <div class="form-group">
+          <label for="email">
+           Email
+          </label>
+          <input class="input" id="email" readonly="" type="email"/>
+         </div>
+        </div>
+        <div class="form-group">
+         <label for="phone">
+          Số điện thoại
+         </label>
+         <input class="input" id="phone" maxlength="20" name="phone" required="" type="tel"/>
+        </div>
+        <button class="btn btn-gold" id="saveProfile" type="submit">
+         Lưu thay đổi
+        </button>
+        <p class="profile-message" id="profileMessage" role="status">
+        </p>
+       </form>
+       <hr style="margin:24px 0 30px;border:0;border-top:1px solid var(--border)"/>
+       <h2 id="orders">
+        Đơn hàng gần đây
+       </h2>
+       <div class="profile-orders" id="recentOrders" style="margin-top:18px">
+        Đang tải đơn hàng...
+       </div>
+      </div>
+      <div class="profile-panel" hidden="" id="orderHistoryPanel">
+       <h2>
+        Lịch sử đơn hàng
+       </h2>
+       <p style="margin:12px 0 18px">
+        <a href="#profileDetails" id="backToProfile">
+         ← Quay lại thông tin cá nhân
+        </a>
+       </p>
+       <p style="color:var(--muted);margin-top:8px">
+        Danh sách đơn hàng được lấy trực tiếp từ cơ sở dữ liệu và chỉ hiển thị đơn thuộc tài khoản đang đăng nhập.
+       </p>
+       <div class="profile-history-list" id="profileOrderHistory">
+        <div class="profile-history-empty">
+         Đang tải lịch sử đơn hàng...
+        </div>
+       </div>
+       <div class="history-pagination" id="orderHistoryPagination" aria-label="Phân trang lịch sử đơn hàng"></div>
+       <div style="margin-top:22px">
+        <a class="btn btn-gold" href="menu.html">
+         Đặt món mới
+        </a>
+       </div>
+      </div>
+      <div class="profile-panel" hidden="" id="bookingHistoryPanel">
+       <h2>
+        Lịch sử đặt bàn
+       </h2>
+       <p style="color:var(--muted);margin-top:8px">
+        Danh sách lượt đặt bàn được lấy từ cơ sở dữ liệu và chỉ hiển thị các lượt đặt thuộc tài khoản đang đăng nhập.
+       </p>
+       <div class="profile-booking-list" id="profileBookingHistory">
+        <div class="profile-booking-empty">
+         Đang tải lịch sử đặt bàn...
+        </div>
+       </div>
+       <div class="history-pagination" id="bookingHistoryPagination" aria-label="Phân trang lịch sử đặt bàn"></div>
+       <div style="margin-top:22px">
+        <a class="btn btn-gold" href="booking.html">
+         Đặt bàn mới
+        </a>
+       </div>
+      </div>
+      <div class="profile-panel" hidden="" id="changeAvatarPanel">
+       <h2>
+        Sửa ảnh đại diện
+       </h2>
+       <p style="color:var(--muted);margin-top:8px">
+        Chọn ảnh mới để cập nhật ảnh đại diện tài khoản của anh.
+       </p>
+       <form class="profile-password-form" enctype="multipart/form-data" id="avatarForm">
+        <img alt="Xem trước ảnh đại diện" class="avatar-preview" id="avatarPreview" src="uploads/foods/default-avatar.svg"/>
+        <div class="form-group">
+         <label for="avatarFile">
+          Chọn ảnh (JPG, PNG hoặc WEBP)
+         </label>
+         <input accept="image/jpeg,image/png,image/webp" class="input" id="avatarFile" name="avatar" required="" type="file"/>
+        </div>
+        <p class="avatar-help">
+         Dung lượng tối đa 3 MB. Ảnh sẽ được tự động hiển thị ở menu tài khoản.
+        </p>
+        <button class="btn btn-gold" id="uploadAvatarButton" type="submit">
+         Cập nhật ảnh đại diện
+        </button>
+        <p class="profile-message" id="avatarMessage" role="status">
+        </p>
+       </form>
+      </div>
+      <div class="profile-panel" hidden="" id="changePasswordPanel">
+       <h2>
+        Đổi mật khẩu
+       </h2>
+       <p style="color:var(--muted);margin-top:8px">
+        Vui lòng nhập mật khẩu hiện tại và mật khẩu mới của anh.
+       </p>
+       <form class="profile-password-form" id="changePasswordForm">
+        <div class="form-group">
+         <label for="currentPassword">
+          Mật khẩu hiện tại
+         </label>
+         <input autocomplete="current-password" class="input" id="currentPassword" required="" type="password"/>
+        </div>
+        <div class="form-group">
+         <label for="newPassword">
+          Mật khẩu mới
+         </label>
+         <input autocomplete="new-password" class="input" id="newPassword" minlength="8" required="" type="password"/>
+        </div>
+        <div class="form-group">
+         <label for="confirmPassword">
+          Nhập lại mật khẩu mới
+         </label>
+         <input autocomplete="new-password" class="input" id="confirmPassword" minlength="8" required="" type="password"/>
+        </div>
+        <button class="btn btn-gold" id="changePasswordButton" type="submit">
+         Cập nhật mật khẩu
+        </button>
+        <p class="profile-message" id="passwordMessage" role="status">
+        </p>
+       </form>
+      </div>
+     </section>
+    </div>
+   </div>
+  </main>
+  <footer class="footer">
+   <div class="container footer-grid">
+    <div>
+     <div class="logo" style="color:white">
+      The Riverside
+      <small>
+       RESTAURANT
+      </small>
+     </div>
+     <p>
+      Không gian ẩm thực hiện đại, phục vụ những món ăn được chọn lọc từ nguyên liệu tươi ngon.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Khám phá
+     </h3>
+     <p>
+      <a href="menu.html">
+       Thực đơn
+      </a>
+     </p>
+     <p>
+      <a href="booking.html">
+       Đặt bàn
+      </a>
+     </p>
+     <p>
+      <a href="search.html">
+       Tìm kiếm
+      </a>
+     </p>
+    </div>
+    <div>
+     <h3>
+      Liên hệ
+     </h3>
+     <p>
+      123 Nguyễn Văn Linh, TP.HCM
+     </p>
+     <p>
+      028 1234 5678
+     </p>
+    </div>
+    <div>
+     <h3>
+      Giờ mở cửa
+     </h3>
+     <p>
+      10:00 - 22:00
+     </p>
+     <p>
+      Tất cả các ngày trong tuần
+     </p>
+    </div>
+   </div>
+  </footer>
+  <script>
+   (async function(){
+ const message=document.getElementById('profileMessage');
+ try {
+   const response=await fetch('backend/api/profile.php',{credentials:'same-origin',cache:'no-store'});
+   if(response.status===401){window.location.replace('login.php');return;}
+   const result=await response.json();
+   if(!response.ok||!result.success) throw new Error(result.message||'Không tải được thông tin tài khoản.');
+   const user=result.user;
+   document.getElementById('fullName').value=user.full_name||'';
+   document.getElementById('email').value=user.email||'';
+   document.getElementById('phone').value=user.phone||'';
+   document.getElementById('sidebarName').textContent=user.full_name||'Khách hàng';
+   const avatarUrl=user.avatar_path ? user.avatar_path+'?v='+Date.now() : 'uploads/foods/default-avatar.svg';
+   document.getElementById('profileAvatar').src=avatarUrl;
+   document.getElementById('avatarPreview').src=avatarUrl;
+ } catch(error){message.textContent=error.message;message.style.color='#b91c1c';}
+
+ document.getElementById('profileForm').addEventListener('submit',async function(event){
+   event.preventDefault();
+   const button=document.getElementById('saveProfile');
+   button.disabled=true;button.textContent='Đang lưu...';message.textContent='';
+   try {
+     const response=await fetch('backend/api/profile.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({full_name:document.getElementById('fullName').value.trim(),phone:document.getElementById('phone').value.trim()})});
+     const result=await response.json();
+     if(!response.ok||!result.success) throw new Error(result.message||'Không thể lưu thông tin.');
+     document.getElementById('sidebarName').textContent=result.user.full_name;
+     message.textContent=result.message;message.style.color='#15803d';
+     // Đồng bộ tên tài khoản đang hiển thị ở thanh điều hướng.
+     document.querySelectorAll('.account-name').forEach(el=>el.textContent=result.user.full_name);
+   } catch(error){message.textContent=error.message;message.style.color='#b91c1c';}
+   finally{button.disabled=false;button.textContent='Lưu thay đổi';}
+ });
+
+ // Recent orders are fetched from MySQL, not demo text embedded in HTML.
+ try {
+   const response=await fetch('backend/api/my_orders.php',{credentials:'same-origin',cache:'no-store'});
+   const result=await response.json();
+   const container=document.getElementById('recentOrders');container.replaceChildren();
+   if(!response.ok||!result.success) throw new Error(result.message||'Không tải được đơn hàng.');
+   const orders=(result.orders||[]).slice().sort((a,b)=>new Date(String(b.created_at||'').replace(' ','T'))-new Date(String(a.created_at||'').replace(' ','T')) || Number(b.id||0)-Number(a.id||0)).slice(0,3);
+   if(!orders.length){container.textContent='Chưa có đơn hàng nào.';return;}
+   const labels={pending:'Chờ xác nhận',confirmed:'Đã xác nhận',preparing:'Đang chuẩn bị',ready:'Sẵn sàng',delivering:'Đang giao/phục vụ',completed:'Hoàn thành',cancelled:'Đã hủy'};
+   orders.forEach(order=>{
+     const row=document.createElement('div');row.className='profile-order';
+     const title=document.createElement('strong');title.textContent=order.order_code+' - '+(order.item_summary||'Đơn hàng');
+     const detail=document.createElement('p');detail.style.margin='8px 0 0';detail.textContent=Number(order.total_amount||0).toLocaleString('vi-VN')+'đ · '+(labels[order.order_status]||order.order_status);
+     row.append(title,detail);container.append(row);
+   });
+ } catch(error){document.getElementById('recentOrders').textContent=error.message;}
+
+ // Điều hướng các mục tài khoản ngay trong profile.html.
+ const menuLinks = {
+   profile: document.getElementById('showProfileDetails'),
+   orders: document.getElementById('showOrderHistory'),
+   bookings: document.getElementById('showBookingHistory'),
+   password: document.getElementById('showChangePassword'),
+   avatar: document.getElementById('showChangeAvatar')
+ };
+ const profileDetails = document.getElementById('profileDetails');
+ const orderPanel = document.getElementById('orderHistoryPanel');
+ const bookingPanel = document.getElementById('bookingHistoryPanel');
+ const passwordPanel = document.getElementById('changePasswordPanel');
+ const avatarPanel = document.getElementById('changeAvatarPanel');
+ const historyBox = document.getElementById('profileOrderHistory');
+ const bookingHistoryBox = document.getElementById('profileBookingHistory');
+ let orderHistoryLoaded = false;
+ let bookingHistoryLoaded = false;
+
+ const HISTORY_PAGE_SIZE=5;
+ let profileOrders=[],profileBookings=[],orderPage=1,bookingPage=1;
+ function renderHistoryPager(containerId,total,page,setPage){
+   const box=document.getElementById(containerId);box.replaceChildren();
+   const pages=Math.ceil(total/HISTORY_PAGE_SIZE);
+   if(pages<=1){return;}
+   const info=document.createElement('span');info.className='history-page-info';
+   info.textContent=`Trang ${page}/${pages} · ${total} mục`;
+   const prev=document.createElement('button');prev.type='button';prev.className='history-page-btn';prev.textContent='← Trước';prev.disabled=page===1;prev.addEventListener('click',()=>setPage(page-1));
+   const next=document.createElement('button');next.type='button';next.className='history-page-btn';next.textContent='Tiếp →';next.disabled=page===pages;next.addEventListener('click',()=>setPage(page+1));
+   box.append(prev,info,next);
+ }
+ function renderProfileOrders(){
+   historyBox.replaceChildren();
+   const start=(orderPage-1)*HISTORY_PAGE_SIZE;
+   profileOrders.slice(start,start+HISTORY_PAGE_SIZE).forEach(order=>{
+     const labels={pending:'Chờ xác nhận',confirmed:'Đã xác nhận',preparing:'Đang chuẩn bị',ready:'Sẵn sàng',delivering:'Đang giao / phục vụ',completed:'Hoàn thành',cancelled:'Đã hủy'};
+     const paymentLabels={unpaid:'Chưa thanh toán',pending:'Đang chờ thanh toán',paid:'Đã thanh toán',refunded:'Đã hoàn tiền',failed:'Thanh toán thất bại'};
+     const card=document.createElement('article');card.className='profile-history-card';
+     const head=document.createElement('div');head.className='profile-history-head';
+     const code=document.createElement('div');code.className='profile-history-code';code.textContent=order.order_code||('Đơn hàng #'+order.id);
+     const status=document.createElement('span');status.className='profile-history-status '+(order.order_status==='completed'?'success':(order.order_status==='cancelled'?'cancel':''));
+     status.textContent=labels[order.order_status]||order.order_status||'Chưa xác định';head.append(code,status);
+     const meta=document.createElement('div');meta.className='profile-history-meta';
+     const created=order.created_at?new Date(String(order.created_at).replace(' ','T')).toLocaleString('vi-VN'):'—';
+     const rows=[['Ngày đặt',created],['Tổng tiền',Number(order.total_amount||0).toLocaleString('vi-VN')+'đ'],['Món đã đặt',order.item_summary||'—'],['Địa điểm nhận / phục vụ',order.service_location||'—'],['Người nhận',order.customer_name||'—'],['Số điện thoại',order.customer_phone||'—'],['Phương thức thanh toán',order.payment_method||'—'],['Trạng thái thanh toán',paymentLabels[order.payment_status]||order.payment_status||'—']];
+     rows.forEach(([label,value])=>{const cell=document.createElement('div');cell.textContent=label;const strong=document.createElement('strong');strong.textContent=value;cell.appendChild(strong);meta.appendChild(cell);});
+     card.append(head,meta);historyBox.appendChild(card);
+   });
+   renderHistoryPager('orderHistoryPagination',profileOrders.length,orderPage,n=>{orderPage=n;renderProfileOrders();});
+ }
+ async function loadProfileOrderHistory(){
+   if(orderHistoryLoaded)return;
+   historyBox.innerHTML='<div class="profile-history-empty">Đang tải lịch sử đơn hàng...</div>';
+   try{
+     const response=await fetch('backend/api/my_orders.php',{credentials:'same-origin',cache:'no-store'});
+     const result=await response.json();
+     if(!response.ok||!result.success)throw new Error(result.message||'Không thể tải lịch sử đơn hàng.');
+     profileOrders=(result.orders||[]).slice().sort((a,b)=>new Date(String(b.created_at||'').replace(' ','T'))-new Date(String(a.created_at||'').replace(' ','T')) || Number(b.id||0)-Number(a.id||0));
+     if(!profileOrders.length){historyBox.innerHTML='<div class="profile-history-empty">Anh chưa có đơn hàng nào.</div>';orderHistoryLoaded=true;return;}
+     orderPage=1;renderProfileOrders();orderHistoryLoaded=true;
+   }catch(error){historyBox.innerHTML='';const err=document.createElement('div');err.className='profile-history-empty';err.textContent=error.message;historyBox.appendChild(err);}
+ }
+
+ function renderProfileBookings(){
+   bookingHistoryBox.replaceChildren();
+   const labels={pending_deposit:'Chờ đặt cọc',confirmed:'Đã xác nhận',seated:'Đang phục vụ',completed:'Hoàn thành',cancelled:'Đã hủy',no_show:'Không đến'};
+   const depositLabels={unpaid:'Chưa thanh toán',pending:'Đang chờ xác minh',paid:'Đã thanh toán',refunded:'Đã hoàn tiền'};
+   const start=(bookingPage-1)*HISTORY_PAGE_SIZE;
+   profileBookings.slice(start,start+HISTORY_PAGE_SIZE).forEach(b=>{
+     const card=document.createElement('article');card.className='profile-booking-card';
+     const head=document.createElement('div');head.className='profile-booking-head';
+     const code=document.createElement('div');code.className='profile-booking-code';code.textContent=b.booking_code||'Lượt đặt bàn';
+     const status=document.createElement('span');status.className='profile-booking-status '+(['confirmed','seated','completed'].includes(b.status)?'success':(['cancelled','no_show'].includes(b.status)?'cancel':''));
+     status.textContent=labels[b.status]||b.status||'Chưa xác định';head.append(code,status);
+     const meta=document.createElement('div');meta.className='profile-booking-meta';
+     const values=[['Ngày đặt',b.booking_date?new Date(b.booking_date+'T00:00:00').toLocaleDateString('vi-VN'):'—'],['Giờ đặt',b.booking_time?String(b.booking_time).slice(0,5):'—'],['Khu vực / Bàn',(b.area||'—')+' / '+(b.table_label||'—')],['Số khách',(b.guest_count??'—')+(b.guest_count?' người':'')],['Tiền cọc',Number(b.deposit_amount||0).toLocaleString('vi-VN')+'đ'],['Trạng thái cọc',depositLabels[b.deposit_status]||b.deposit_status||'—'],['Họ tên',b.customer_name||'—'],['Số điện thoại',b.customer_phone||'—']];
+     values.forEach(([label,value])=>{const cell=document.createElement('div');cell.textContent=label;const strong=document.createElement('strong');strong.textContent=value;cell.appendChild(strong);meta.appendChild(cell);});
+     card.append(head,meta);if(b.note){const note=document.createElement('p');note.style.marginTop='12px';note.textContent='Ghi chú: '+b.note;card.appendChild(note);}bookingHistoryBox.appendChild(card);
+   });
+   renderHistoryPager('bookingHistoryPagination',profileBookings.length,bookingPage,n=>{bookingPage=n;renderProfileBookings();});
+ }
+ async function loadProfileBookingHistory(){
+   if(bookingHistoryLoaded)return;
+   bookingHistoryBox.innerHTML='<div class="profile-booking-empty">Đang tải lịch sử đặt bàn...</div>';
+   try{
+     const response=await fetch('backend/api/my_bookings.php',{credentials:'same-origin',cache:'no-store'});
+     const result=await response.json();
+     if(!response.ok||!result.success)throw new Error(result.message||'Không thể tải lịch sử đặt bàn.');
+     profileBookings=(result.bookings||[]).slice().sort((a,b)=>new Date(String(b.created_at||'').replace(' ','T'))-new Date(String(a.created_at||'').replace(' ','T')) || Number(b.id||0)-Number(a.id||0));
+     if(!profileBookings.length){bookingHistoryBox.innerHTML='<div class="profile-booking-empty">Anh chưa có lượt đặt bàn nào.</div>';bookingHistoryLoaded=true;return;}
+     bookingPage=1;renderProfileBookings();bookingHistoryLoaded=true;
+   }catch(error){bookingHistoryBox.innerHTML='';const err=document.createElement('div');err.className='profile-booking-empty';err.textContent=error.message;bookingHistoryBox.appendChild(err);}
+ }
+
+ function showProfileSection(section){
+   profileDetails.hidden = section !== 'profile';
+   orderPanel.hidden = section !== 'orders';
+   bookingPanel.hidden = section !== 'bookings';
+   passwordPanel.hidden = section !== 'password';
+   avatarPanel.hidden = section !== 'avatar';
+   Object.entries(menuLinks).forEach(([key,link])=>{
+     if(link) link.classList.toggle('active',key===section);
+   });
+   if(section==='orders') loadProfileOrderHistory();
+   if(section==='bookings') loadProfileBookingHistory();
+   if(section==='profile') history.replaceState(null,'','#profileDetails');
+   if(section==='orders') history.replaceState(null,'','#orderHistory');
+   if(section==='bookings') history.replaceState(null,'','#bookingHistory');
+   if(section==='password') history.replaceState(null,'','#changePassword');
+   if(section==='avatar') history.replaceState(null,'','#changeAvatar');
+ }
+
+ menuLinks.profile.addEventListener('click',e=>{e.preventDefault();showProfileSection('profile');});
+ menuLinks.orders.addEventListener('click',e=>{e.preventDefault();showProfileSection('orders');});
+ menuLinks.bookings.addEventListener('click',e=>{e.preventDefault();showProfileSection('bookings');});
+ menuLinks.password.addEventListener('click',e=>{e.preventDefault();showProfileSection('password');});
+ menuLinks.avatar.addEventListener('click',e=>{e.preventDefault();showProfileSection('avatar');});
+
+ if(location.hash==='#orderHistory') showProfileSection('orders');
+ else if(location.hash==='#bookingHistory') showProfileSection('bookings');
+ else if(location.hash==='#changePassword') showProfileSection('password');
+ else if(location.hash==='#changeAvatar') showProfileSection('avatar');
+ else showProfileSection('profile');
+
+ // Xem trước và tải ảnh đại diện lên máy chủ.
+ const avatarInput=document.getElementById('avatarFile');
+ avatarInput.addEventListener('change',()=>{
+   const file=avatarInput.files[0];
+   if(!file) return;
+   if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>3*1024*1024){
+     document.getElementById('avatarMessage').textContent='Vui lòng chọn ảnh JPG, PNG hoặc WEBP không quá 3 MB.';
+     document.getElementById('avatarMessage').style.color='#b91c1c';avatarInput.value='';return;
+   }
+   document.getElementById('avatarPreview').src=URL.createObjectURL(file);
+   document.getElementById('avatarMessage').textContent='';
+ });
+ document.getElementById('avatarForm').addEventListener('submit',async event=>{
+   event.preventDefault();
+   const file=avatarInput.files[0];if(!file)return;
+   const button=document.getElementById('uploadAvatarButton');const msg=document.getElementById('avatarMessage');
+   button.disabled=true;button.textContent='Đang tải ảnh...';msg.textContent='';
+   try{
+     const data=new FormData();data.append('avatar',file);
+     const response=await fetch('backend/api/avatar.php',{method:'POST',credentials:'same-origin',body:data});
+     const result=await response.json();
+     if(!response.ok||!result.success)throw new Error(result.message||'Không thể cập nhật ảnh đại diện.');
+     const path=result.avatar_path+'?v='+Date.now();
+     document.getElementById('profileAvatar').src=path;document.getElementById('avatarPreview').src=path;
+     msg.textContent=result.message||'Đã cập nhật ảnh đại diện.';msg.style.color='#15803d';avatarInput.value='';
+   }catch(error){msg.textContent=error.message;msg.style.color='#b91c1c';}
+   finally{button.disabled=false;button.textContent='Cập nhật ảnh đại diện';}
+ });
+
+ // Đổi mật khẩu qua API, máy chủ xác minh mật khẩu hiện tại trước khi cập nhật.
+ document.getElementById('changePasswordForm').addEventListener('submit',async function(event){
+   event.preventDefault();
+   const msg=document.getElementById('passwordMessage');
+   const button=document.getElementById('changePasswordButton');
+   const current=document.getElementById('currentPassword').value;
+   const next=document.getElementById('newPassword').value;
+   const confirm=document.getElementById('confirmPassword').value;
+   msg.textContent='';
+   if(next.length<8){msg.textContent='Mật khẩu mới phải có ít nhất 8 ký tự.';msg.style.color='#b91c1c';return;}
+   if(next!==confirm){msg.textContent='Mật khẩu nhập lại không khớp.';msg.style.color='#b91c1c';return;}
+   button.disabled=true;button.textContent='Đang cập nhật...';
+   try{
+     const response=await fetch('backend/api/change_password.php',{
+       method:'POST',credentials:'same-origin',
+       headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({current_password:current,new_password:next})
+     });
+     const result=await response.json();
+     if(!response.ok||!result.success) throw new Error(result.message||'Không thể đổi mật khẩu.');
+     msg.textContent=result.message||'Đổi mật khẩu thành công.';
+     msg.style.color='#15803d';
+     document.getElementById('changePasswordForm').reset();
+   }catch(error){msg.textContent=error.message;msg.style.color='#b91c1c';}
+   finally{button.disabled=false;button.textContent='Cập nhật mật khẩu';}
+ });
+
+})();
+  </script>
+  <script src="js/auth.js">
+  </script>
+ </body>
+</html>

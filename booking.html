@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Đặt bàn | The Riverside
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/pages/booking.css" rel="stylesheet"/>
+  <style id="booking-critical-css">
+   /* Critical booking-page styles: kept inline so the floor plan renders even if a CSS import is cached/missed. */
+.booking-box{max-width:1100px;margin:0 auto;background:#fff;padding:30px;border-radius:12px;box-shadow:var(--shadow)}
+.booking-section{display:block;position:relative;background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;margin:22px 0;box-shadow:var(--shadow);overflow:visible}
+.booking-section .plan-scroll{display:block;position:relative;width:100%;height:auto;min-height:0;overflow-x:auto;overflow-y:hidden;padding:0;margin:12px 0}
+.booking-section .plan-wrap{position:relative!important;display:block!important;box-sizing:content-box;width:100%;height:470px;margin:0 auto;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff}
+.booking-section .plan-stage{position:absolute!important;display:block!important;left:0!important;top:0!important;width:640px!important;height:470px!important;transform-origin:top left!important;background:#fff;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box}
+.booking-section .plan-stage *{box-sizing:border-box}
+.booking-section .plan-stage .pl{position:absolute}
+.booking-section .plan-stage .tb{position:absolute!important;display:flex!important;align-items:center;justify-content:center;padding:0;margin:0;box-sizing:border-box;z-index:2;font:bold 11px Arial,sans-serif;cursor:pointer}
+.booking-section .tb.square{border-radius:5px}.booking-section .tb.round{border-radius:50%}.booking-section .tb.bar{border-radius:14px}
+.booking-section .tb .ch{position:absolute;width:12px;height:12px;border-radius:50%;pointer-events:none}
+.booking-section .floor-legend{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:15px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.booking-section .floor-legend span{display:inline-flex;align-items:center;white-space:normal}
+.booking-section .legend-dot{display:inline-block;flex:0 0 12px;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.booking-section #selectedTableLabel{display:block;margin-top:12px;font-weight:bold;color:var(--brown)}
+.pl{position:absolute}
+.pl-patio{background:repeating-linear-gradient(90deg,#efe3da 0 6px,#e6d8ce 6px 7px)}
+.pl-floor{background:repeating-linear-gradient(0deg,#ddd3c8 0 5px,#d2c7bb 5px 6px)}
+.pl-out{background:#fff;border-left:5px solid #2b2b2b;border-bottom:5px solid #2b2b2b}
+.pl-wc{background:conic-gradient(#e9ecec 25%,#fff 0 50%,#e9ecec 0 75%,#fff 0) 0 0/11px 11px;border:3px solid #2b2b2b}
+.pl-stool{width:20px;height:20px;border-radius:50%;background:#58b7b1;border:2px solid #3f938e}.pl-barfloor{background:conic-gradient(#d9dada 25%,#fff 0 50%,#d9dada 0 75%,#fff 0) 0 0/6px 6px}
+.pl-wall{background:#2b2b2b}
+.pl-counter{background:#2c3f57;border-radius:0 0 48px 48px;border:3px solid #1c2a3b}
+.pl-counter i{position:absolute;left:14px;right:14px;top:10px;bottom:16px;background:#fff;border-radius:0 0 34px 34px}
+.pl-label{position:absolute;font-size:10px;letter-spacing:1.4px;font-weight:bold;color:#6b6258;text-transform:uppercase;pointer-events:none}
+.pl-sofa{background:#58b7b1;border:2px solid #3f938e;border-radius:6px}
+.pl-tree{border-radius:50%;background:radial-gradient(circle at 40% 35%,#6fae55,#3f8a3c 70%,#2f6e2f);box-shadow:0 2px 3px #0003}
+.pl-shrub{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8bc46a,#4c964a);border:1px solid #3b7d3a}
+.pl-door{border-top:2px solid #2b2b2b;border-right:2px solid #2b2b2b;border-radius:0 100% 0 0}
+.tb{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;font:bold 11px Arial,sans-serif;color:#302820;background:#fff;border:2px solid #b5ae9f;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;box-shadow:0 2px 0 #aaa395;z-index:2}
+.tb.square{border-radius:5px}.tb.round{border-radius:50%}.tb.bar{border-radius:14px;background:#58b7b1;border-color:#3f938e;color:#fff}
+.tb .ch{position:absolute;width:12px;height:12px;border-radius:50%;background:#b69a79;border:1.5px solid #8d7455;pointer-events:none}
+.tb:hover:not(:disabled){transform:translateY(-2px) scale(1.06);z-index:5}
+.tb.area-highlight{border-color:#5d9450;background:#e4f3dc;box-shadow:0 0 0 4px #5d945040,0 2px 0 #7aa56e}.tb.bar.area-highlight{background:#58b7b1;box-shadow:0 0 0 4px #5d945060}
+.tb.selected{background:#ffe3a1;border-color:var(--gold);box-shadow:0 0 0 4px #b8893c66;color:#5e421b;z-index:6}.tb.bar.selected{background:#e5b85d;color:#4a3210}
+.tb:disabled{cursor:not-allowed;background:#d6d6d6;border-color:#b4b4b4;color:#8a8a8a;box-shadow:none;opacity:.6;transform:none}.tb.booked:disabled{background:#f5d7d4;border-color:#c96c61;color:#8d3028;opacity:1}
+.tb:focus-visible{outline:3px solid #3b2a20;outline-offset:2px}
+.floor-legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:15px;color:var(--muted);font-size:13px}.legend-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}.legend-available{background:#c8d9bc}.legend-selected{background:#e5b85d}.legend-unavailable{background:#c9c9c9}
+
+
+@media(max-width:700px){.booking-box{padding:16px}.booking-section{padding:14px}.booking-section .plan-scroll{overflow-x:auto}.booking-section .floor-legend{gap:8px 12px}}
+  </style>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container nav">
+    <a class="logo" href="index.html">
+     The Riverside
+     <small>
+      RESTAURANT
+     </small>
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Trang chủ
+     </a>
+     <a href="menu.html">
+      Thực đơn
+     </a>
+     <a href="search.html">
+      Tìm kiếm
+     </a>
+     <a href="booking.html">
+      Đặt bàn
+     </a>
+     <a href="profile.html">
+      Tài khoản
+     </a>
+    </nav>
+    <nav class="nav-btn">
+     <a class="btn btn-gold" href="register.php">
+      Đăng ký
+     </a>
+     <a class="btn btn-outline" href="login.php">
+      Đăng nhập
+     </a>
+    </nav>
+   </div>
+  </header>
+  <div class="page-head">
+   <h1>
+    Đặt bàn
+   </h1>
+   <p>
+    Chọn thời gian, bàn phù hợp và đặt cọc để giữ chỗ
+   </p>
+  </div>
+  <main class="section">
+   <div class="container">
+    <form autocomplete="off" class="booking-box" id="bookingForm">
+     <div class="booking-note" id="happyHourNotice" style="display:none;border-color:#d6b779;background:#fff8e8">
+      <strong>
+       Ưu đãi đặc biệt: Giảm 15%
+      </strong>
+      <p id="happyHourNoticeText" style="margin:6px 0 0">
+       Dành cho nhóm từ 4 người, đặt bàn trong khung giờ 17:00–19:00. Ưu đãi sẽ tự áp dụng khi thanh toán món ăn sau khi đặt cọc thành công.
+      </p>
+     </div>
+     <div class="booking-note">
+      <strong>
+       Chính sách đặt cọc
+      </strong>
+      <p>
+       Đặt cọc giữ bàn:
+       <b>
+        100.000đ/lượt đặt
+       </b>
+       . Sau khi hoàn tất đặt cọc, anh có thể tiếp tục đặt món ngay.
+      </p>
+     </div>
+     <div class="form-row">
+      <div class="form-group">
+       <label for="bookingDate">
+        Ngày đặt
+        <span class="required">
+         *
+        </span>
+       </label>
+       <input class="input" id="bookingDate" required="" type="date"/>
+      </div>
+      <div class="form-group">
+       <label for="bookingTime">
+        Thời gian
+        <span class="required">
+         *
+        </span>
+       </label>
+       <input class="input" id="bookingTime" max="21:30" min="10:00" required="" type="time"/>
+      </div>
+     </div>
+     <div class="form-row">
+      <div class="form-group">
+       <label for="guestCount">
+        Số khách
+       </label>
+       <select class="select" id="guestCount">
+        <option value="2">
+         2 người
+        </option>
+        <option value="4">
+         4 người
+        </option>
+        <option value="6">
+         6 người
+        </option>
+        <option value="8">
+         8 người
+        </option>
+       </select>
+      </div>
+      <div class="form-group">
+       <label for="area">
+        Khu vực
+       </label>
+       <select class="select" id="area">
+        <option>
+         Trong nhà
+        </option>
+        <option>
+         Ngoài trời
+        </option>
+       </select>
+      </div>
+     </div>
+     <section class="booking-section">
+      <h3 style="margin-bottom:6px">
+       Chọn bàn trên sơ đồ
+       <span class="required">
+        *
+       </span>
+      </h3>
+      <p style="color:var(--muted);margin-bottom:16px">
+       Chọn ngày, giờ, số khách và khu vực trước, sau đó bấm vào một bàn trên sơ đồ. Bàn đã có khách đặt trong khoảng cách dưới 2 giờ sẽ chuyển màu đỏ và không thể chọn. Mỗi lượt đặt chọn một bàn.
+      </p>
+      <div class="plan-scroll">
+       <div class="plan-wrap" id="planWrap">
+        <div aria-label="Sơ đồ nhà hàng" class="plan-stage" id="tableGrid" role="group">
+        </div>
+       </div>
+      </div>
+      <div class="floor-legend">
+       <span>
+        <i class="legend-dot legend-available">
+        </i>
+        Bàn có thể chọn (khu vực đang chọn)
+       </span>
+       <span>
+        <i class="legend-dot legend-selected">
+        </i>
+        Bàn đang chọn
+       </span>
+       <span>
+        <i class="legend-dot legend-unavailable">
+        </i>
+        Bàn không khả dụng / không đủ chỗ
+       </span>
+       <span>
+        <i class="legend-dot" style="background:#c96c61">
+        </i>
+        Đã có khách đặt trong vòng 2 giờ
+       </span>
+      </div>
+      <p id="selectedTableLabel" style="margin-top:12px;font-weight:bold;color:var(--brown)">
+       Chưa chọn bàn
+      </p>
+     </section>
+     <h3 style="margin:30px 0 12px">
+      Thông tin khách hàng
+     </h3>
+     <div class="form-row">
+      <div class="form-group">
+       <label for="customerName">
+        Họ tên
+        <span class="required">
+         *
+        </span>
+       </label>
+       <input autocomplete="off" class="input" id="customerName" maxlength="100" required=""/>
+      </div>
+      <div class="form-group">
+       <label for="customerPhone">
+        Số điện thoại
+        <span class="required">
+         *
+        </span>
+       </label>
+       <input autocomplete="off" class="input" id="customerPhone" maxlength="15" pattern="[0-9+ .()-]{9,15}" required="" type="tel"/>
+      </div>
+     </div>
+     <div class="form-group">
+      <label for="note">
+       Ghi chú
+      </label>
+      <textarea class="input" id="note" maxlength="500" placeholder="Yêu cầu đặc biệt (nếu có)" rows="4"></textarea>
+     </div>
+     <div aria-hidden="true" class="honeypot">
+      <label for="website">
+       Không điền mục này
+      </label>
+      <input autocomplete="off" id="website" tabindex="-1"/>
+     </div>
+     <p id="formError" role="alert" style="color:#c75454;margin-bottom:15px">
+     </p>
+     <button class="btn btn-gold" type="submit">
+      Tiếp tục đặt cọc →
+     </button>
+    </form>
+   </div>
+  </main>
+  <footer class="footer">
+   <div class="container footer-grid">
+    <div>
+     <div class="logo" style="color:white">
+      The Riverside
+      <small>
+       RESTAURANT
+      </small>
+     </div>
+     <p>
+      Không gian ẩm thực hiện đại, phục vụ những món ăn được chọn lọc từ nguyên liệu tươi ngon.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Khám phá
+     </h3>
+     <p>
+      <a href="menu.html">
+       Thực đơn
+      </a>
+     </p>
+     <p>
+      <a href="booking.html">
+       Đặt bàn
+      </a>
+     </p>
+     <p>
+      <a href="search.html">
+       Tìm kiếm
+      </a>
+     </p>
+    </div>
+    <div>
+     <h3>
+      Liên hệ
+     </h3>
+     <p>
+      123 Nguyễn Văn Linh, TP.HCM
+     </p>
+     <p>
+      028 1234 5678
+     </p>
+    </div>
+    <div>
+     <h3>
+      Giờ mở cửa
+     </h3>
+     <p>
+      10:00 - 22:00
+     </p>
+     <p>
+      Tất cả các ngày trong tuần
+     </p>
+    </div>
+   </div>
+  </footer>
+  <script>
+   const dateInput=document.getElementById('bookingDate');
+// Chỉ tự điền thông tin cá nhân khi API xác nhận phiên đăng nhập hợp lệ.
+// Khách chưa đăng nhập luôn được giữ các ô họ tên/số điện thoại trống để tự nhập.
+(async function prefillLoggedInCustomer(){
+  const nameInput = document.getElementById('customerName');
+  const phoneInput = document.getElementById('customerPhone');
+  try {
+    const response = await fetch('backend/api/session.php', {
+      credentials: 'same-origin', cache: 'no-store', headers: {'Accept': 'application/json'}
+    });
+    if (!response.ok) return;
+    const user = await response.json();
+    if (user && user.loggedIn === true) {
+      if (document.activeElement !== nameInput && user.name) nameInput.value = user.name;
+      if (document.activeElement !== phoneInput && user.phone) phoneInput.value = user.phone;
+    } else {
+      // Không lấy dữ liệu từ đơn đặt bàn cũ/localStorage khi chưa đăng nhập.
+      nameInput.value = '';
+      phoneInput.value = '';
+    }
+  } catch (error) {
+    // Khi không xác minh được phiên, không tự điền dữ liệu cá nhân.
+    nameInput.value = '';
+    phoneInput.value = '';
+    console.warn('Không thể tải thông tin tài khoản để điền biểu mẫu đặt bàn:', error);
+  }
+})();
+const bookingParams = new URLSearchParams(window.location.search);
+const isHappyHourCampaign = bookingParams.get('offer') === 'happyhour15';
+const happyHourNotice = document.getElementById('happyHourNotice');
+const happyHourNoticeText = document.getElementById('happyHourNoticeText');
+const timeInput = document.getElementById('bookingTime');
+const guestInput = document.getElementById('guestCount');
+if (isHappyHourCampaign) {
+  happyHourNotice.style.display = 'block';
+  timeInput.value = '17:00';
+  guestInput.value = '4';
+}
+// Nhận ngày, giờ, số khách và khu vực từ thanh tìm bàn ở index.html.
+// Các giá trị này được đặt trước khi tải sơ đồ và kiểm tra tình trạng bàn.
+(function applyHomeSearchParams(){
+  const params = new URLSearchParams(window.location.search);
+  const date = params.get('date');
+  const time = params.get('time');
+  const guests = params.get('guests');
+  const area = params.get('area');
+  if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) dateInput.value = date;
+  if (time && /^\d{2}:\d{2}$/.test(time)) timeInput.value = time;
+  if (guests && ['2','4','6','8'].includes(guests)) guestInput.value = guests;
+  if (area && ['Trong nhà','Ngoài trời'].includes(area)) document.getElementById('area').value = area;
+})();
+function refreshHappyHourNotice() {
+  if (!isHappyHourCampaign) return;
+  const time = timeInput.value;
+  const guests = Number(guestInput.value);
+  const timeOk = time >= '17:00' && time < '19:00';
+  const guestsOk = guests >= 4;
+  if (timeOk && guestsOk) {
+    happyHourNotice.style.borderColor = '#9bbd91';
+    happyHourNotice.style.background = '#f2faef';
+    happyHourNoticeText.textContent = 'Anh đủ điều kiện nhận ưu đãi 15%. Mã HAPPYHOUR15 sẽ tự áp dụng ở bước thanh toán món ăn sau khi đặt cọc thành công.';
+  } else {
+    happyHourNotice.style.borderColor = '#e0a34b';
+    happyHourNotice.style.background = '#fff7e8';
+    const reasons = [];
+    if (!timeOk) reasons.push('Ưu đãi chỉ áp dụng từ 17:00 đến trước 19:00');
+    if (!guestsOk) reasons.push('Ưu đãi dành cho nhóm từ 4 người');
+    happyHourNoticeText.textContent = reasons.join('. ') + '. Anh vẫn có thể tiếp tục đặt bàn, nhưng đơn hàng sẽ không được áp dụng ưu đãi 15%.';
+  }
+}
+if (isHappyHourCampaign) {
+  timeInput.addEventListener('change', refreshHappyHourNotice);
+  guestInput.addEventListener('change', refreshHappyHourNotice);
+  refreshHappyHourNotice();
+}
+const now=new Date();dateInput.min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+// Dữ liệu bàn dự phòng (giống bảng restaurant_tables trong database/update_floorplan_tables.sql). Nếu backend/api/tables.php chạy được thì dùng dữ liệu từ MySQL.
+const DEFAULT_TABLES=[{"table_code":"Bàn 01","area":"Trong nhà","capacity":4,"shape":"square","pos_x":181,"pos_y":215,"status":"available"},{"table_code":"Bàn 02","area":"Trong nhà","capacity":4,"shape":"square","pos_x":286,"pos_y":215,"status":"available"},{"table_code":"Bàn 03","area":"Trong nhà","capacity":4,"shape":"square","pos_x":181,"pos_y":309,"status":"available"},{"table_code":"Bàn 04","area":"Trong nhà","capacity":4,"shape":"square","pos_x":286,"pos_y":309,"status":"available"},{"table_code":"Bàn 05","area":"Trong nhà","capacity":4,"shape":"square","pos_x":524,"pos_y":240,"status":"available"},{"table_code":"Bàn 06","area":"Trong nhà","capacity":4,"shape":"square","pos_x":604,"pos_y":240,"status":"available"},{"table_code":"Bàn 07","area":"Trong nhà","capacity":2,"shape":"square","pos_x":470,"pos_y":321,"status":"available"},{"table_code":"Bàn 08","area":"Trong nhà","capacity":2,"shape":"square","pos_x":516,"pos_y":321,"status":"available"},{"table_code":"Bàn 09","area":"Trong nhà","capacity":2,"shape":"square","pos_x":562,"pos_y":321,"status":"available"},{"table_code":"Bàn 10","area":"Trong nhà","capacity":2,"shape":"square","pos_x":608,"pos_y":321,"status":"available"},{"table_code":"Sân 01","area":"Ngoài trời","capacity":4,"shape":"round","pos_x":38,"pos_y":92,"status":"available"},{"table_code":"Sân 02","area":"Ngoài trời","capacity":4,"shape":"round","pos_x":88,"pos_y":150,"status":"available"},{"table_code":"Sân 03","area":"Ngoài trời","capacity":4,"shape":"round","pos_x":40,"pos_y":208,"status":"available"},{"table_code":"Sân 04","area":"Ngoài trời","capacity":4,"shape":"round","pos_x":86,"pos_y":262,"status":"available"},{"table_code":"Sân 05","area":"Ngoài trời","capacity":4,"shape":"round","pos_x":38,"pos_y":318,"status":"available"},{"table_code":"Sân 06","area":"Ngoài trời","capacity":2,"shape":"round","pos_x":150,"pos_y":424,"status":"available"},{"table_code":"Sân 07","area":"Ngoài trời","capacity":4,"shape":"round","pos_x":212,"pos_y":383,"status":"available"},{"table_code":"Sân 08","area":"Ngoài trời","capacity":2,"shape":"round","pos_x":268,"pos_y":424,"status":"available"},{"table_code":"Sân 09","area":"Ngoài trời","capacity":4,"shape":"round","pos_x":324,"pos_y":383,"status":"available"},{"table_code":"Sân 10","area":"Ngoài trời","capacity":8,"shape":"round","pos_x":470,"pos_y":424,"status":"available"},{"table_code":"Sân 11","area":"Ngoài trời","capacity":4,"shape":"round","pos_x":526,"pos_y":383,"status":"available"},{"table_code":"Sân 12","area":"Ngoài trời","capacity":2,"shape":"round","pos_x":582,"pos_y":424,"status":"available"}];
+let TABLES=DEFAULT_TABLES,selectedTable='';
+const areaSelect=document.getElementById('area'),guestSelect=document.getElementById('guestCount'),stage=document.getElementById('tableGrid'),wrap=document.getElementById('planWrap'),label=document.getElementById('selectedTableLabel');
+const PW=640,PH=470;
+const shortName=c=>c.startsWith('Bàn ')?c.slice(4):c.charAt(0)+c.split(' ')[1];
+function decor(){return '<div class="pl pl-patio" style="left:0;top:0;width:128px;height:470px"></div><div class="pl pl-patio" style="left:128px;top:345px;width:512px;height:125px"></div>'
++'<div class="pl pl-floor" style="left:134px;top:0;width:506px;height:345px"></div>'
++'<div class="pl pl-wall" style="left:128px;top:0;width:6px;height:345px"></div>'
++'<div class="pl pl-wall" style="left:128px;top:340px;width:222px;height:6px"></div><div class="pl pl-wall" style="left:436px;top:340px;width:204px;height:6px"></div>'
++'<div class="pl pl-wc" style="left:134px;top:0;width:204px;height:150px"></div><div class="pl pl-wall" style="left:217px;top:0;width:3px;height:150px"></div>'
++'<div class="pl-label" style="left:226px;top:68px">WC</div><div class="pl-label" style="left:30px;top:6px">Sân vườn</div>'
++'<div class="pl pl-counter" style="left:462px;top:54px;width:166px;height:48px"><i></i></div>'
++[[496,212,56,56],[576,212,56,56]].map(a=>'<div class="pl pl-sofa" style="left:'+a[0]+'px;top:'+a[1]+'px;width:'+a[2]+'px;height:'+a[3]+'px"></div>').join('')
++[[146,183,70,64],[251,183,70,64],[146,278,70,62],[251,278,70,62]].map(a=>'<div class="pl pl-sofa" style="left:'+a[0]+'px;top:'+a[1]+'px;width:'+a[2]+'px;height:'+a[3]+'px"></div>').join('')
++[470,516,562,608].map(x=>'<div class="pl pl-sofa" style="left:'+(x-21)+'px;top:303px;width:42px;height:36px"></div>').join('')
++[488,520,552,584,616].map(x=>'<div class="pl pl-stool" style="left:'+(x-10)+'px;top:108px"></div>').join('')
++[[70,24,84],[10,6,56],[64,414,76],[6,376,44]].map(a=>'<div class="pl pl-tree" style="left:'+(a[0]-a[2]/2)+'px;top:'+(a[1]-a[2]/2)+'px;width:'+a[2]+'px;height:'+a[2]+'px"></div>').join('')
++[[110,90],[110,203],[110,316],[168,356],[262,356],[470,356],[582,356]].map(a=>'<div class="pl pl-shrub" style="left:'+(a[0]-13)+'px;top:'+(a[1]-13)+'px"></div>').join('')}
+let FLOORPLAN_IMAGE = null;
+function renderPlan(){
+ stage.innerHTML=FLOORPLAN_IMAGE ? '' : decor();
+ stage.style.backgroundImage=FLOORPLAN_IMAGE ? 'url("'+FLOORPLAN_IMAGE.replace(/[^a-zA-Z0-9_./-]/g,'')+'")' : 'none';
+ stage.style.backgroundSize='100% 100%';
+ stage.style.backgroundPosition='center';
+ stage.style.backgroundRepeat='no-repeat';
+ TABLES.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='tb '+t.shape;b.dataset.table=t.table_code;b.dataset.area=t.area;b.dataset.cap=t.capacity;
+let w=t.capacity>=4?40:30,h=w;if(t.shape==='round'){w=h=t.capacity>=8?56:t.capacity>=6?50:44}else if(t.shape==='bar'){w=52;h=26}
+b.style.cssText='width:'+w+'px;height:'+h+'px;left:'+(t.pos_x-w/2)+'px;top:'+(t.pos_y-h/2)+'px';
+b.title=t.table_code+' · '+t.area+' · '+t.capacity+' khách';b.setAttribute('aria-label',t.table_code+', '+t.area+', '+t.capacity+' khách');b.innerHTML=shortName(t.table_code);
+if(t.status!=='available'){b.disabled=true;b.dataset.off='1';b.title+=' (không khả dụng)'}
+if(t.is_booked===true||t.is_booked===1||t.is_booked==='1'){b.dataset.booked='1';b.classList.add('booked');b.title+=' (đã có khách đặt trong khoảng 2 giờ)'}
+if(t.shape==='round'&&!Number(t.hide_chairs)){const n=t.capacity,r=w/2+6;for(let i=0;i<n;i++){const a=2*Math.PI*i/n-Math.PI/2,c=document.createElement('i');c.className='ch';c.style.left=(w/2+r*Math.cos(a)-8)+'px';c.style.top=(h/2+r*Math.sin(a)-8)+'px';b.appendChild(c)}}
+b.addEventListener('click',()=>pick(b));stage.appendChild(b)});refresh()}
+function fit(){
+ const host=wrap.parentElement;
+ const cw=Math.max(280,host.getBoundingClientRect().width||host.clientWidth||640);
+ const s=Math.min(1.5,cw/PW);
+ stage.style.position='absolute';stage.style.left='0';stage.style.top='0';
+ stage.style.width=PW+'px';stage.style.height=PH+'px';
+ stage.style.transformOrigin='top left';stage.style.transform='scale('+s+')';
+ wrap.style.position='relative';wrap.style.display='block';
+ wrap.style.width=Math.round(PW*s)+'px';wrap.style.height=Math.round(PH*s)+'px';
+}
+function clearSel(msg){selectedTable='';label.textContent=msg}
+function refresh(){const area=areaSelect.value,guests=+guestSelect.value;let selOk=false;
+stage.querySelectorAll('.tb').forEach(b=>{const small=+b.dataset.cap<guests;const unavailable=b.dataset.off==='1'||b.dataset.booked==='1';b.disabled=unavailable||small;b.classList.toggle('area-highlight',b.dataset.area===area&&!b.disabled);const on=b.dataset.table===selectedTable&&!b.disabled;if(on)selOk=true;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on?'true':'false')});
+if(selectedTable&&!selOk){clearSel(guests>0?'Bàn đã chọn không còn phù hợp, vui lòng chọn lại.':'Chưa chọn bàn')}
+if(!stage.querySelector('.tb:not(:disabled)'))label.textContent='Không có bàn đủ chỗ cho '+guests+' khách. Vui lòng gọi 028 1234 5678 để được hỗ trợ.'}
+function pick(b){selectedTable=b.dataset.table;areaSelect.value=b.dataset.area;refresh();label.textContent='Đã chọn: '+selectedTable+' · '+b.dataset.area+' · tối đa '+b.dataset.cap+' khách'}
+areaSelect.addEventListener('change',()=>{const s=selectedTable&&stage.querySelector('[data-table="'+selectedTable+'"]');if(s&&s.dataset.area!==areaSelect.value)clearSel('Chưa chọn bàn trong khu vực '+areaSelect.value);refresh()});
+guestSelect.addEventListener('change',refresh);window.addEventListener('resize',()=>requestAnimationFrame(fit));
+renderPlan();requestAnimationFrame(fit);setTimeout(fit,100);
+let availabilityRequest = 0;
+async function loadTableAvailability(){
+ const requestId=++availabilityRequest;
+ const date=dateInput.value, time=timeInput.value;
+ const params=new URLSearchParams();
+ if(date&&time){params.set('date',date);params.set('time',time)}
+ try{
+  const response=await fetch('backend/api/tables.php'+(params.toString()?'?'+params.toString():''),{credentials:'same-origin',cache:'no-store'});
+  const result=await response.json();
+  if(requestId!==availabilityRequest||!response.ok||!result.success||!Array.isArray(result.data))return;
+  if(result.data.length&&result.data.every(t=>t.pos_x!==null&&t.pos_y!==null)){
+   TABLES=result.data.map(t=>({table_code:t.table_code,area:t.area,capacity:+t.capacity,shape:t.shape,pos_x:+t.pos_x,pos_y:+t.pos_y,status:t.status,hide_chairs:+(t.hide_chairs||0),is_booked:t.is_booked}));
+   if(selectedTable){const selected=TABLES.find(t=>t.table_code===selectedTable);if(selected&&(selected.is_booked===true||selected.is_booked===1||selected.is_booked==='1'))clearSel('Bàn vừa chọn đã có khách đặt trong khoảng 2 giờ. Vui lòng chọn bàn khác.');}
+   renderPlan();fit();
+  }
+ }catch(error){console.warn('Không thể cập nhật tình trạng bàn:',error)}
+}
+dateInput.addEventListener('change',loadTableAvailability);
+timeInput.addEventListener('change',loadTableAvailability);
+async function loadFloorplanImage(){
+ try{
+  const response=await fetch('backend/api/floorplan_image.php',{credentials:'same-origin',cache:'no-store'});
+  const result=await response.json();
+  if(response.ok&&result.success){
+   FLOORPLAN_IMAGE=result.image_url||null;
+   renderPlan();fit();
+  }
+ }catch(error){console.warn('Không thể tải ảnh mặt bằng:',error)}
+}
+loadFloorplanImage();
+loadTableAvailability();
+document.getElementById('bookingForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const error=document.getElementById('formError');error.textContent='';
+ if(document.getElementById('website').value)return;
+ if(!selectedTable){error.textContent='Anh vui lòng chọn một bàn trước khi tiếp tục.';return}
+ const date=dateInput.value,time=timeInput.value;
+ if(!date||!time){error.textContent='Anh vui lòng chọn ngày và giờ đặt bàn.';return}
+ const chosen=new Date(date+'T'+time);
+ if(chosen<new Date()){error.textContent='Thời gian đặt bàn phải ở tương lai.';return}
+ const phone=document.getElementById('customerPhone').value.trim();
+ if(!/^[0-9+ .()-]{9,15}$/.test(phone)){error.textContent='Số điện thoại chưa hợp lệ.';return}
+ const payload={
+  date,time,guests:Number(document.getElementById('guestCount').value),area:document.getElementById('area').value,
+  table:selectedTable,name:document.getElementById('customerName').value.trim(),phone,
+  note:document.getElementById('note').value.trim(),specialOffer:isHappyHourCampaign?'HAPPYHOUR15':null,website:document.getElementById('website').value
+ };
+ const button=event.submitter; if(button){button.disabled=true;button.textContent='Đang lưu đặt bàn...'}
+ try{
+  const response=await fetch('backend/api/bookings_create.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||'Không thể lưu đặt bàn.');
+  localStorage.setItem('pendingRestaurantBooking',JSON.stringify(result.booking));
+  window.location.href='deposit.html';
+ }catch(e){error.textContent=e.message||'Có lỗi xảy ra khi lưu đặt bàn.';if(button){button.disabled=false;button.textContent='Tiếp tục đặt cọc →'}}
+});
+  </script>
+  <script src="js/auth.js">
+  </script>
+ </body>
+</html>

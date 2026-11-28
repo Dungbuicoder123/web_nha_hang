@@ -1,0 +1,29 @@
+.payment-methods {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+.payment-option {
+    cursor: pointer;
+}
+.payment-option input {
+    display: none;
+}
+.payment-option span {
+    display: block;
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    transition: 0.2s;
+}
+.payment-option span:hover {
+    border-color: #c9a227;
+}
+.payment-option input:checked + span {
+    border-color: #c9a227;
+    background: #fff8df;
+    color: #a17c00;
+    font-weight: bold;
+}

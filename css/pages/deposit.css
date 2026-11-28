@@ -1,0 +1,60 @@
+.deposit-layout {
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:24px;
+    align-items:start
+}
+.deposit-card {
+    background:#fff;
+    padding:28px;
+    border-radius:12px;
+    box-shadow:var(--shadow)
+}
+.deposit-card h2 {
+    color:var(--brown);
+    margin-bottom:18px
+}
+.summary-row {
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    padding:11px 0;
+    border-bottom:1px solid var(--border)
+}
+.deposit-amount {
+    font-size:30px;
+    font-weight:bold;
+    color:var(--gold);
+    margin:12px 0
+}
+.demo-qr {
+    width:210px;
+    height:210px;
+    margin:18px auto;
+    display:grid;
+    place-items:center;
+    border:1px dashed var(--border);
+    border-radius:8px;
+    background:#faf7f1;
+    text-align:center;
+    padding:20px
+}
+.notice {
+    padding:13px 15px;
+    background:#fff7e6;
+    border-radius:8px;
+    color:#72551c;
+    margin:16px 0
+}
+.status-line {
+    padding:12px;
+    background:#fff1cc;
+    color:#8a6500;
+    border-radius:8px;
+    margin-bottom:18px
+}
+@media(max-width:750px) {
+    .deposit-layout {
+        grid-template-columns:1fr
+    }
+}

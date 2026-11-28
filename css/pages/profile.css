@@ -1,0 +1,252 @@
+.profile-menu .profile-avatar {
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    overflow:hidden;
+    margin:0 auto 15px;
+    background:var(--cream);
+}
+.profile-menu .profile-avatar img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.profile-menu h3 {
+    text-align:center;
+    margin:0 0 24px;
+}
+.profile-menu a.active {
+    color:var(--gold);
+    font-weight:700;
+    background:var(--cream);
+}
+.profile-content .form-row {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+.profile-content .form-group {
+    margin-bottom:18px;
+}
+.profile-content input[readonly] {
+    background:#f7f5f1;
+    color:#666;
+}
+.profile-message {
+    margin-top:12px;
+    min-height:22px;
+    font-size:14px;
+}
+.profile-orders {
+    display:grid;
+    gap:12px;
+}
+.profile-order {
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
+}
+.profile-order:last-child {
+    border-bottom:0;
+}
+.profile-panel[hidden] {
+    display:none!important
+}
+.profile-menu a {
+    display:block;
+    padding:13px 12px;
+    border-bottom:1px solid var(--border);
+    color:var(--text);
+    text-decoration:none
+}
+.profile-menu a.active {
+    color:var(--gold);
+    font-weight:700;
+    background:var(--cream)
+}
+.profile-history-list {
+    display:grid;
+    gap:16px;
+    margin-top:22px
+}
+.profile-history-card {
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px
+}
+.profile-history-head {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:14px
+}
+.profile-history-code {
+    font-weight:700;
+    color:var(--brown)
+}
+.profile-history-status {
+    display:inline-block;
+    border-radius:20px;
+    padding:6px 12px;
+    font-size:13px;
+    font-weight:700;
+    background:#fff4d8;
+    color:#956a16
+}
+.profile-history-status.success {
+    background:#e5f4eb;
+    color:#20804b
+}
+.profile-history-status.cancel {
+    background:#fde8e7;
+    color:#b42318
+}
+.profile-history-meta {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px 20px
+}
+.profile-history-meta div {
+    color:var(--muted);
+    font-size:14px;
+    min-width:0;
+    overflow-wrap:anywhere
+}
+.profile-history-meta strong {
+    display:block;
+    color:var(--text);
+    font-size:15px;
+    margin-top:4px
+}
+.profile-history-empty {
+    padding:28px;
+    text-align:center;
+    border:1px dashed var(--border);
+    border-radius:12px;
+    color:var(--muted)
+}
+.profile-menu a {
+    display:block;
+    padding:13px 12px;
+    border-bottom:1px solid var(--border);
+    color:var(--text);
+    text-decoration:none
+}
+.profile-menu a.active {
+    color:var(--gold);
+    font-weight:700;
+    background:var(--cream)
+}
+.profile-password-form {
+    max-width:620px;
+    margin-top:24px
+}
+.avatar-preview {
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid var(--cream);
+    display:block;
+    margin:18px 0
+}
+.avatar-help {
+    color:var(--muted);
+    font-size:13px;
+    margin:8px 0 18px
+}
+.profile-password-form .form-group {
+    margin-bottom:18px
+}
+.profile-booking-list {
+    display:grid;
+    gap:16px;
+    margin-top:22px
+}
+.profile-booking-card {
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px
+}
+.profile-booking-head {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:12px
+}
+.profile-booking-code {
+    font-weight:700;
+    color:var(--brown)
+}
+.profile-booking-status {
+    display:inline-block;
+    border-radius:20px;
+    padding:6px 12px;
+    font-size:13px;
+    font-weight:700;
+    background:#fff4d8;
+    color:#956a16
+}
+.profile-booking-status.success {
+    background:#e5f4eb;
+    color:#20804b
+}
+.profile-booking-status.cancel {
+    background:#fde8e7;
+    color:#b42318
+}
+.profile-booking-meta {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px 20px
+}
+.profile-booking-meta div {
+    color:var(--muted);
+    font-size:14px;
+    min-width:0;
+    overflow-wrap:anywhere
+}
+.profile-booking-meta strong {
+    display:block;
+    color:var(--text);
+    font-size:15px;
+    margin-top:3px
+}
+.profile-booking-empty {
+    padding:28px;
+    text-align:center;
+    border:1px dashed var(--border);
+    border-radius:12px;
+    color:var(--muted)
+}
+@media(max-width:760px) {
+    .profile-history-meta,.profile-booking-meta {
+        grid-template-columns:1fr
+    }
+}
+@media(max-width:760px) {
+    .profile {
+        grid-template-columns:1fr
+    }
+    .profile-content .form-row {
+        grid-template-columns:1fr
+    }
+}
+
+
+/* Phân trang lịch sử đơn hàng và đặt bàn */
+.history-pagination{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  flex-wrap:wrap;margin:22px 0 8px;padding:12px 0;
+}
+.history-page-btn{
+  border:1px solid var(--border,#e6ddd2);border-radius:8px;
+  background:#fff;color:var(--brown,#4a3325);padding:9px 15px;
+  font:inherit;font-weight:600;cursor:pointer;transition:.2s;
+}
+.history-page-btn:hover:not(:disabled){background:var(--gold,#bd9144);color:#fff;border-color:var(--gold,#bd9144)}
+.history-page-btn:disabled{opacity:.4;cursor:not-allowed}
+.history-page-info{font-size:14px;color:var(--muted,#766b62)}

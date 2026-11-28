@@ -1,0 +1,39 @@
+/* css trang profile */
+.profile-menu,.profile-content {
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:var(--shadow)
+}
+.profile-menu a {
+    display:block;
+    padding:12px;
+    border-bottom:1px solid var(--border)
+}
+.profile-menu a:hover {
+    background:var(--cream);
+    color:var(--gold)
+}
+.avatar {
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:var(--cream);
+    margin:0 auto 15px;
+    display:grid;
+    place-items:center;
+    font-size:30px
+}
+.success-box {
+    text-align:center;
+    background:white;
+    padding:60px 30px;
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    max-width:650px;
+    margin:60px auto
+}
+.success-icon {
+    font-size:60px;
+    color:var(--green)
+}

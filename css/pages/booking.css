@@ -1,0 +1,244 @@
+/* CSS riêng cho trang đặt bàn */
+.booking-box {
+    max-width:1100px;
+    margin:auto
+}
+.required {
+    color:#c75454
+}
+.honeypot {
+    position:absolute;
+    left:-9999px;
+    opacity:0
+}
+.booking-note {
+    padding:15px 18px;
+    background:#fff7e6;
+    border:1px solid #f0dfb9;
+    border-radius:8px;
+    margin:20px 0
+}
+.booking-section {
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px;
+    margin:22px 0;
+    box-shadow:var(--shadow)
+}
+.plan-scroll {
+    width:100%
+}
+.plan-wrap {
+    position:relative;
+    margin:0 auto;
+    width:100%;
+    border-radius:10px;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid var(--border)
+}
+.plan-stage {
+    position:absolute;
+    left:0;
+    top:0;
+    width:640px;
+    height:470px;
+    transform-origin:0 0;
+    background:#fff;
+    font-family:Arial,Helvetica,sans-serif
+}
+.plan-stage * {
+    box-sizing:border-box
+}
+.pl {
+    position:absolute
+}
+.pl-patio {
+    background:repeating-linear-gradient(90deg,#efe3da 0 6px,#e6d8ce 6px 7px)
+}
+.pl-floor {
+    background:repeating-linear-gradient(0deg,#ddd3c8 0 5px,#d2c7bb 5px 6px)
+}
+.pl-out {
+    background:#fff;
+    border-left:5px solid #2b2b2b;
+    border-bottom:5px solid #2b2b2b
+}
+.pl-wc {
+    background:conic-gradient(#e9ecec 25%,#fff 0 50%,#e9ecec 0 75%,#fff 0) 0 0/11px 11px;
+    border:3px solid #2b2b2b
+}
+.pl-stool {
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:#58b7b1;
+    border:2px solid #3f938e
+}
+.pl-barfloor {
+    background:conic-gradient(#d9dada 25%,#fff 0 50%,#d9dada 0 75%,#fff 0) 0 0/6px 6px
+}
+.pl-wall {
+    background:#2b2b2b
+}
+.pl-counter {
+    background:#2c3f57;
+    border-radius:0 0 48px 48px;
+    border:3px solid #1c2a3b
+}
+.pl-counter i {
+    position:absolute;
+    left:14px;
+    right:14px;
+    top:10px;
+    bottom:16px;
+    background:#fff;
+    border-radius:0 0 34px 34px
+}
+.pl-label {
+    position:absolute;
+    font-size:10px;
+    letter-spacing:1.4px;
+    font-weight:bold;
+    color:#6b6258;
+    text-transform:uppercase;
+    pointer-events:none
+}
+.pl-sofa {
+    background:#58b7b1;
+    border:2px solid #3f938e;
+    border-radius:6px
+}
+.pl-tree {
+    border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,#6fae55,#3f8a3c 70%,#2f6e2f);
+    box-shadow:0 2px 3px #0003
+}
+.pl-shrub {
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,#8bc46a,#4c964a);
+    border:1px solid #3b7d3a
+}
+.pl-door {
+    border-top:2px solid #2b2b2b;
+    border-right:2px solid #2b2b2b;
+    border-radius:0 100% 0 0
+}
+.tb {
+    position:absolute;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    font:bold 11px Arial,sans-serif;
+    color:#302820;
+    background:#fff;
+    border:2px solid #b5ae9f;
+    cursor:pointer;
+    transition:transform .15s,box-shadow .15s,background .15s;
+    box-shadow:0 2px 0 #aaa395;
+    z-index:2
+}
+.tb.square {
+    border-radius:5px
+}
+.tb.round {
+    border-radius:50%
+}
+.tb.bar {
+    border-radius:14px;
+    background:#58b7b1;
+    border-color:#3f938e;
+    color:#fff
+}
+.tb .ch {
+    position:absolute;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#b69a79;
+    border:1.5px solid #8d7455;
+    pointer-events:none
+}
+.tb:hover:not(:disabled) {
+    transform:translateY(-2px) scale(1.06);
+    z-index:5
+}
+.tb.area-highlight {
+    border-color:#5d9450;
+    background:#e4f3dc;
+    box-shadow:0 0 0 4px #5d945040,0 2px 0 #7aa56e
+}
+.tb.bar.area-highlight {
+    background:#58b7b1;
+    box-shadow:0 0 0 4px #5d945060
+}
+.tb.selected {
+    background:#ffe3a1;
+    border-color:var(--gold);
+    box-shadow:0 0 0 4px #b8893c66;
+    color:#5e421b;
+    z-index:6
+}
+.tb.bar.selected {
+    background:#e5b85d;
+    color:#4a3210
+}
+.tb:disabled {
+    cursor:not-allowed;
+    background:#d6d6d6;
+    border-color:#b4b4b4;
+    color:#8a8a8a;
+    box-shadow:none;
+    opacity:.6;
+    transform:none
+}
+.tb.booked:disabled {
+    background:#f5d7d4;
+    border-color:#c96c61;
+    color:#8d3028;
+    opacity:1
+}
+.tb:focus-visible {
+    outline:3px solid #3b2a20;
+    outline-offset:2px
+}
+.floor-legend {
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    margin-top:15px;
+    color:var(--muted);
+    font-size:13px
+}
+.legend-dot {
+    display:inline-block;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    margin-right:6px;
+    vertical-align:middle
+}
+.legend-available {
+    background:#c8d9bc
+}
+.legend-selected {
+    background:#e5b85d
+}
+.legend-unavailable {
+    background:#c9c9c9
+}
+.booking-box .honeypot {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}

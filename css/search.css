@@ -1,0 +1,84 @@
+/* Khu vực tìm kiếm trang search */
+.search-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+/* Ô từ khóa chiếm trọn hàng đầu */
+.search-filters input[type="text"], .search-filters .search-input {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+/* Các ô bộ lọc chia đều */
+.search-filters select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+/* Màn hình nhỏ */
+@media (max-width: 768px) {
+    .search-filters {
+        grid-template-columns: 1fr;
+    }
+    .search-filters input[type="text"], .search-filters .search-input {
+        grid-column: 1 / -1;
+    }
+}
+/* =====================================================
+   TRANG TÌM KIẾM: từ khóa ở hàng trên, 3 bộ lọc chia đều bên dưới
+   Dựa vào #searchKeyword để không ảnh hưởng thanh lọc ở trang menu.
+===================================================== */
+.filters:has(#searchKeyword) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+.filters:has(#searchKeyword) #searchKeyword {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.filters:has(#searchKeyword) select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+@media (max-width: 900px) {
+    .filters:has(#searchKeyword) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    .filters:has(#searchKeyword) {
+        grid-template-columns: 1fr;
+    }
+    .filters:has(#searchKeyword) #searchKeyword {
+        grid-column: 1 / -1;
+    }
+}
+
+
+.food-rating-summary{color:#a87518;font-weight:700;font-size:14px;margin:8px 0}
+.rating-panel{margin:24px 0;padding:20px;background:#fffaf1;border:1px solid #eadfc9;border-radius:14px}
+.rating-panel h2{font-size:22px;margin:0 0 8px;color:#173f35}
+.rating-form{display:grid;gap:10px;margin-top:16px}
+.rating-stars{display:flex;gap:5px}
+.rating-stars button{border:0;background:transparent;color:#c9c2b5;font-size:32px;line-height:1;cursor:pointer;padding:2px}
+.rating-stars button.selected{color:#e0a526}
+.rating-stars button:focus-visible{outline:2px solid #173f35;outline-offset:3px;border-radius:5px}
+#ratingComment{width:100%;min-height:86px;padding:11px;border:1px solid #d8d1c5;border-radius:8px;font:inherit;resize:vertical}
+#submitRating{justify-self:start}
+#ratingMessage{margin:0;font-size:14px}
+.rating-reviews{display:grid;gap:12px;margin-top:18px}
+.rating-review{padding:13px 0;border-top:1px solid #eadfc9}
+.rating-review-heading{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rating-review-stars{color:#d69a1c;letter-spacing:2px}
+.rating-review p{margin:7px 0;color:#514d46;white-space:pre-wrap}
+.rating-review small{color:#888}

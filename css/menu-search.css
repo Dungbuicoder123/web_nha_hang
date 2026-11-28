@@ -1,0 +1,27 @@
+/* css thanh tìm kiếm */
+/* Thanh tìm kiếm và bộ lọc ở trang thực đơn */
+.filters {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    margin: 0 auto 25px;
+}
+/* Các ô tìm kiếm và bộ lọc */
+.filters .input, .filters .select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+/* Hiển thị trên điện thoại */
+@media (max-width: 768px) {
+    .filters {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Đặt món thành công
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container nav">
+    <a class="logo" href="index.html">
+     The Riverside
+     <small>
+      RESTAURANT
+     </small>
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Trang chủ
+     </a>
+     <a href="menu.html">
+      Thực đơn
+     </a>
+     <a href="search.html">
+      Tìm kiếm
+     </a>
+     <a href="booking.html">
+      Đặt bàn
+     </a>
+     <a href="profile.html">
+      Tài khoản
+     </a>
+    </nav>
+    <nav class="nav-btn">
+     <a class="btn btn-gold" href="register.php">
+      đăng ký
+     </a>
+     <a class="btn btn-outline" href="login.php">
+      đăng nhập
+     </a>
+     <nav>
+     </nav>
+    </nav>
+   </div>
+  </header>
+  <main class="section">
+   <div class="container">
+    <div class="success-box">
+     <div class="success-icon">
+      ✓
+     </div>
+     <h1>
+      Đặt món thành công!
+     </h1>
+     <p>
+      Mã đơn hàng:
+      <b id="orderCode">
+       —
+      </b>
+     </p>
+     <p>
+      Cảm ơn anh đã đặt món. Nhà hàng sẽ xử lý đơn hàng trong thời gian sớm nhất.
+     </p>
+     <p>
+      Địa điểm phục vụ:
+      <b id="orderLocation">
+       —
+      </b>
+     </p>
+     <p>
+      Tổng thanh toán:
+      <b id="orderTotal">
+       —
+      </b>
+     </p>
+     <script>
+      try {
+ const order = JSON.parse(localStorage.getItem("lastRestaurantOrder") || "null");
+ if (order) {
+   document.getElementById("orderLocation").textContent = order.location || "—";
+   document.getElementById("orderTotal").textContent = Number(order.total || 0).toLocaleString("vi-VN") + "đ";
+   document.getElementById("orderCode").textContent = order.code || "—";
+ } else {
+   document.querySelector(".success-box").insertAdjacentHTML("afterbegin", "<p>Không tìm thấy thông tin đơn hàng vừa đặt.</p>");
+ }
+} catch(e) { console.error(e); }
+     </script>
+     <br/>
+     <a class="btn btn-gold" href="index.html">
+      Về trang chủ
+     </a>
+     <a class="btn btn-outline" href="order-history.html">
+      Xem đơn hàng
+     </a>
+    </div>
+   </div>
+  </main>
+  <footer class="footer">
+   <div class="container footer-grid">
+    <div>
+     <div class="logo" style="color:white">
+      The Riverside
+      <small>
+       RESTAURANT
+      </small>
+     </div>
+     <p>
+      Không gian ẩm thực hiện đại, phục vụ những món ăn được chọn lọc từ nguyên liệu tươi ngon.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Khám phá
+     </h3>
+     <p>
+      <a href="menu.html">
+       Thực đơn
+      </a>
+     </p>
+     <p>
+      <a href="booking.html">
+       Đặt bàn
+      </a>
+     </p>
+     <p>
+      <a href="search.html">
+       Tìm kiếm
+      </a>
+     </p>
+    </div>
+    <div>
+     <h3>
+      Liên hệ
+     </h3>
+     <p>
+      123 Nguyễn Văn Linh, TP.HCM
+     </p>
+     <p>
+      028 1234 5678
+     </p>
+    </div>
+    <div>
+     <h3>
+      Giờ mở cửa
+     </h3>
+     <p>
+      10:00 - 22:00
+     </p>
+     <p>
+      Tất cả các ngày trong tuần
+     </p>
+    </div>
+   </div>
+  </footer>
+  <script src="js/auth.js">
+  </script>
+ </body>
+</html>

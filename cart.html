@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Giỏ hàng
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container nav">
+    <a class="logo" href="index.html">
+     The Riverside
+     <small>
+      RESTAURANT
+     </small>
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Trang chủ
+     </a>
+     <a href="menu.html">
+      Thực đơn
+     </a>
+     <a href="search.html">
+      Tìm kiếm
+     </a>
+     <a href="booking.html">
+      Đặt bàn
+     </a>
+     <a href="profile.html">
+      Tài khoản
+     </a>
+    </nav>
+    <nav class="nav-btn">
+     <a class="btn btn-gold" href="register.php">
+      đăng ký
+     </a>
+     <a class="btn btn-outline" href="login.php">
+      đăng nhập
+     </a>
+     <nav>
+     </nav>
+    </nav>
+   </div>
+  </header>
+  <div class="page-head">
+   <h1>
+    Giỏ hàng
+   </h1>
+  </div>
+  <main class="section">
+   <div class="container">
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>
+         Món ăn
+        </th>
+        <th>
+         Đơn giá
+        </th>
+        <th>
+         Số lượng
+        </th>
+        <th>
+         Thành tiền
+        </th>
+       </tr>
+      </thead>
+      <tbody id="cart-items">
+      </tbody>
+     </table>
+    </div>
+    <div class="cart-total">
+     <div class="total-row">
+      <span>
+       Tạm tính
+      </span>
+      <b id="subtotal">
+       0đ
+      </b>
+     </div>
+     <div class="total-row">
+      <span>
+       Phí dịch vụ
+      </span>
+      <b>
+       0đ
+      </b>
+     </div>
+     <div class="total-row total">
+      <span>
+       Tổng tiền
+      </span>
+      <b id="total">
+       0đ
+      </b>
+     </div>
+     <br/>
+     <a class="btn btn-outline" href="menu.html">
+      Tiếp tục chọn món
+     </a>
+     <a class="btn btn-gold" href="checkout.html">
+      Thanh toán
+     </a>
+    </div>
+   </div>
+  </main>
+  <footer class="footer">
+   <div class="container footer-grid">
+    <div>
+     <div class="logo" style="color:white">
+      The Riverside
+      <small>
+       RESTAURANT
+      </small>
+     </div>
+     <p>
+      Không gian ẩm thực hiện đại, phục vụ những món ăn được chọn lọc từ nguyên liệu tươi ngon.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Khám phá
+     </h3>
+     <p>
+      <a href="menu.html">
+       Thực đơn
+      </a>
+     </p>
+     <p>
+      <a href="booking.html">
+       Đặt bàn
+      </a>
+     </p>
+     <p>
+      <a href="search.html">
+       Tìm kiếm
+      </a>
+     </p>
+    </div>
+    <div>
+     <h3>
+      Liên hệ
+     </h3>
+     <p>
+      123 Nguyễn Văn Linh, TP.HCM
+     </p>
+     <p>
+      028 1234 5678
+     </p>
+    </div>
+    <div>
+     <h3>
+      Giờ mở cửa
+     </h3>
+     <p>
+      10:00 - 22:00
+     </p>
+     <p>
+      Tất cả các ngày trong tuần
+     </p>
+    </div>
+   </div>
+  </footer>
+  <script>
+   const cartItems = JSON.parse(localStorage.getItem('restaurantCart') || '[]');
+const cartBody = document.getElementById('cart-items');
+const money = value => value.toLocaleString('vi-VN') + 'đ';
+function renderCart() {
+    cartBody.innerHTML = '';
+    let total = 0;
+    if (cartItems.length === 0) {
+        cartBody.innerHTML = '<tr><td colspan="4">Giỏ hàng đang trống. Anh hãy quay lại thực đơn để chọn món.</td></tr>';
+    }
+    cartItems.forEach((item, index) => {
+        const lineTotal = item.price * item.quantity;
+        total += lineTotal;
+        const row = document.createElement('tr');
+        row.innerHTML = `<td>${item.name}</td><td>${money(item.price)}</td><td><input class="input quantity" style="width:80px" type="number" min="1" value="${item.quantity}" data-index="${index}"></td><td>${money(lineTotal)} <button type="button" class="remove-item" data-index="${index}">Xóa</button></td>`;
+        cartBody.appendChild(row);
+    });
+    document.getElementById('subtotal').textContent = money(total);
+    document.getElementById('total').textContent = money(total);
+    document.querySelectorAll('.quantity').forEach(input => input.addEventListener('change', event => {
+        const index = Number(event.target.dataset.index);
+        cartItems[index].quantity = Math.max(1, Number(event.target.value) || 1);
+        localStorage.setItem('restaurantCart', JSON.stringify(cartItems));
+        renderCart();
+    }));
+    document.querySelectorAll('.remove-item').forEach(button => button.addEventListener('click', event => {
+        cartItems.splice(Number(event.target.dataset.index), 1);
+        localStorage.setItem('restaurantCart', JSON.stringify(cartItems));
+        renderCart();
+    }));
+}
+renderCart();
+  </script>
+  <script src="js/auth.js">
+  </script>
+ </body>
+</html>

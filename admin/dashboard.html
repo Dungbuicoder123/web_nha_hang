@@ -1,0 +1,64 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard - The Riverside</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/pages/admin_analytics.css"></head><body class="admin-body"><div class="admin-layout"><aside class="sidebar">
+<a class="logo" href="dashboard.html">The Riverside<small>ADMIN</small></a>
+<a href="dashboard.html" class="active" aria-current="page">🏠 Dashboard</a>
+<a href="foods.php">🍽 Món ăn</a>
+<a href="orders.html">🧾 Đơn hàng</a>
+<a href="promotions.php">🎟 Ưu đãi</a>
+<a href="bookings.html">🪑 Đặt bàn</a>
+<a href="floorplan.html">🗺 Sơ đồ bàn</a>
+<a href="customers.html">👥 Khách hàng</a>
+<a href="staff.html">👨‍💼 Nhân viên</a>
+<a href="reports.html" >📊 Báo cáo thống kê</a>
+<a href="../index.html">↩ Về website</a><a href="../logout.php">🚪 Đăng xuất</a></aside><main class="admin-main"><header class="admin-top"><b>Dashboard</b><span>👤 Admin</span></header><section class="admin-content">
+<div class="analytics-head"><h1>Dashboard</h1><div class="analytics-actions"><span id="periodLabel">7 ngày gần nhất</span><button onclick="loadDashboard()">↻ Làm mới</button></div></div>
+<div id="error" class="analytics-error"></div><div id="demoNotice" class="analytics-note" style="display:none;background:#fff4dc;border:1px solid #ead3a3;padding:11px 14px;border-radius:8px;color:#805719">DỮ LIỆU DEMO – chỉ dùng minh họa, không phải số liệu kinh doanh thực tế.</div>
+<div class="analytics-kpis">
+<div class="analytics-kpi"><span>Doanh thu đơn hoàn thành · 7 ngày</span><strong id="revenue">—</strong><small id="revenueNote">Chỉ tính đơn đã hoàn thành</small></div>
+<div class="analytics-kpi"><span>Đơn hàng · 7 ngày</span><strong id="orders">—</strong><small id="pendingOrders">— đơn chờ xác nhận</small></div>
+<div class="analytics-kpi"><span>Lượt đặt bàn · 7 ngày</span><strong id="bookings">—</strong><small id="pendingBookings">— lượt chờ đặt cọc</small></div>
+<div class="analytics-kpi"><span>Khách hàng mới · 7 ngày</span><strong id="customers">—</strong><small>Đăng ký mới trong kỳ</small></div>
+</div>
+<div class="analytics-grid">
+<div>
+<div class="analytics-panel"><h2>Doanh thu đơn hoàn thành · 7 ngày</h2><div class="analytics-note">Chỉ tính hóa đơn đã hoàn thành: COD, ngân hàng và MoMo.</div><div id="chart" class="analytics-chart"><div class="analytics-empty">Đang tải...</div></div></div>
+<div class="analytics-panel"><h2>Đơn hàng gần đây</h2><div class="analytics-table-wrap"><table class="analytics-table"><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Tổng tiền</th><th>Thanh toán</th><th>Phương thức</th><th>Trạng thái đơn</th><th>Ngày tạo</th></tr></thead><tbody id="recentOrders"><tr><td colspan="7" class="analytics-empty">Đang tải...</td></tr></tbody></table></div></div>
+</div>
+<div>
+<div class="analytics-panel"><h2>Trạng thái đơn hàng</h2><div id="orderStatus" class="analytics-list"></div></div>
+<div class="analytics-panel"><h2>Đơn hoàn thành theo phương thức thanh toán</h2><div id="paymentBreakdown" class="analytics-list"></div></div>
+<div class="analytics-panel"><h2>Đặt bàn gần đây</h2><div id="recentBookings" class="analytics-list"></div></div>
+<div class="analytics-panel"><h2>Món bán chạy</h2><div id="topFoods" class="analytics-list"></div></div>
+</div>
+</div>
+</section></main></div><script>
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString('vi-VN')+'đ';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const orderNames={pending:'Chờ xác nhận',confirmed:'Đã xác nhận',preparing:'Đang chuẩn bị',ready:'Sẵn sàng',delivering:'Đang giao',completed:'Hoàn thành',cancelled:'Đã hủy'};
+const paymentNames={cod:'Tiền mặt (COD)',banking:'Ngân hàng',ewallet:'MoMo'};
+const payStatusNames={unpaid:'Chưa thanh toán',pending:'Đang xử lý',paid:'Đã thanh toán',failed:'Thất bại',refunded:'Đã hoàn tiền'};
+const bookingNames={pending_deposit:'Chờ đặt cọc',confirmed:'Đã xác nhận',seated:'Đang phục vụ',completed:'Hoàn thành',cancelled:'Đã hủy',no_show:'Không đến'};
+function status(s,map){const cls=['completed','paid'].includes(s)?'good':['pending','pending_deposit','confirmed','preparing','ready','delivering'].includes(s)?'warn':'bad';return `<span class="analytics-status ${cls}">${esc(map[s]||s||'—')}</span>`}
+async function loadDashboard(){
+ $('error').style.display='none';
+ try{
+  const r=await fetch('../backend/api/admin_analytics.php?type=dashboard',{credentials:'same-origin',cache:'no-store'});
+  const d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Không tải được dashboard');$('demoNotice').style.display=d.is_demo?'block':'none';
+  const s=d.summary;
+  $('revenue').textContent=money(s.revenue);$('revenueNote').textContent='Đã thanh toán: '+money(s.paid_amount)+' · Chưa thanh toán/đang xử lý: '+money(s.outstanding_amount);$('orders').textContent=s.order_count;$('pendingOrders').textContent=s.pending_orders+' đơn chờ xác nhận';
+  $('bookings').textContent=s.booking_count;$('pendingBookings').textContent=s.pending_bookings+' lượt chờ đặt cọc';$('customers').textContent=s.new_customers;
+  renderChart(d.daily||[]);renderOrderStatus(d.order_status||{});
+  $('recentOrders').innerHTML=(d.recent_orders||[]).length?d.recent_orders.map(x=>`<tr><td><b>${esc(x.order_code)}</b></td><td>${esc(x.customer_name)}</td><td>${money(x.total_amount)}</td><td>${status(x.payment_status,payStatusNames)}</td><td>${esc(paymentNames[x.payment_method]||x.payment_method||'—')}</td><td>${status(x.order_status,orderNames)}</td><td>${esc(x.created_at)}</td></tr>`).join(''):'<tr><td colspan="7" class="analytics-empty">Chưa có đơn hàng trong kỳ.</td></tr>';
+  $('paymentBreakdown').innerHTML=(d.payment_method_stats||[]).map(x=>`<div class="analytics-list-row"><span><b>${esc(paymentNames[x.payment_method]||x.payment_method||'Khác')}</b><br><small>${Number(x.invoice_count)} hóa đơn · ${Number(x.paid_count)} đã thanh toán · ${Number(x.unpaid_count)} chưa thanh toán/đang xử lý</small></span><b>${money(x.invoice_total)}</b></div>`).join('')||'<div class="analytics-empty">Chưa có hóa đơn.</div>';
+  $('recentBookings').innerHTML=(d.recent_bookings||[]).length?d.recent_bookings.map(x=>`<div class="analytics-list-row"><div><b>${esc(x.booking_code)}</b><br>${esc(x.customer_name)} · ${esc(x.table_label)}<br><small>${esc(x.booking_date)} ${esc(String(x.booking_time||'').slice(0,5))} · ${Number(x.guest_count)} khách</small></div>${status(x.status,bookingNames)}</div>`).join(''):'<div class="analytics-empty">Chưa có lượt đặt bàn trong kỳ.</div>';
+  $('topFoods').innerHTML=(d.top_foods||[]).slice(0,5).map((x,i)=>`<div class="analytics-list-row"><span><b>${i+1}. ${esc(x.food_name)}</b><br><small>${Number(x.quantity)} phần</small></span><b>${money(x.gross_sales)}</b></div>`).join('')||'<div class="analytics-empty">Chưa có dữ liệu bán món.</div>';
+ }catch(e){$('error').textContent=e.message;$('error').style.display='block'}
+}
+function renderChart(rows){
+ const labels=[];const now=new Date();for(let i=6;i>=0;i--){let x=new Date(now);x.setDate(x.getDate()-i);labels.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'))}
+ const map={};rows.forEach(x=>map[x.day]=Number(x.revenue));const vals=labels.map(x=>map[x]||0),max=Math.max(1,...vals);
+ $('chart').innerHTML=labels.map((x,i)=>`<div class="analytics-bar-col"><em>${vals[i]?money(vals[i]):'0đ'}</em><div class="analytics-bar" title="${x}: ${money(vals[i])}" style="height:${Math.max(2,vals[i]/max*78)}%"></div><small>${x.slice(8,10)}/${x.slice(5,7)}</small></div>`).join('');
+}
+function renderOrderStatus(o){const keys=Object.keys(orderNames);$('orderStatus').innerHTML=keys.map(k=>`<div class="analytics-list-row"><span>${status(k,orderNames)}</span><b>${Number(o[k]||0)}</b></div>`).join('')}
+loadDashboard();
+</script></body></html>

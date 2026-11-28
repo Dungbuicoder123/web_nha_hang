@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quản lý đặt bàn - The Riverside</title><link rel="stylesheet" href="../css/style.css"></head><body>
+<div class="staff-layout">
+<aside class="sidebar">
+ <div class="staff-logo"><h2>The Riverside</h2><p>STAFF PORTAL</p></div>
+ <a href="dashboard.html" >Tổng quan</a>
+ <a href="orders.html" >Quản lý đơn hàng</a>
+ <a href="bookings.html" class="active">Quản lý đặt bàn</a>
+ <a href="reserve-table.html">Đặt bàn tại quầy</a><a href="take-order.html">Gọi món tại bàn</a>
+ <a href="../index.html">Về trang khách hàng</a>
+ <a href="../logout.php">Đăng xuất</a>
+</aside>
+
+<main class="content staff-content"><div class="staff-heading"><div><h1>Quản lý đặt bàn</h1><p>Xác nhận khách đặt bàn, đón khách và cập nhật tình trạng phục vụ.</p></div><button class="staff-refresh" onclick="loadBookings()">↻ Làm mới</button></div>
+<div id="notice" class="staff-notice" hidden></div>
+<div class="staff-toolbar"><input id="search" type="search" placeholder="Tìm mã đặt bàn, tên hoặc số điện thoại..." oninput="render()"><select id="filter" onchange="render()"><option value="">Tất cả trạng thái</option><option value="pending_deposit">Chờ xác nhận/đặt cọc</option><option value="confirmed">Đã xác nhận</option><option value="seated">Khách đã đến</option><option value="completed">Hoàn thành</option><option value="cancelled">Đã hủy</option><option value="no_show">Khách không đến</option></select></div>
+<div class="staff-panel"><div class="staff-table-wrap"><table class="staff-data-table"><thead><tr><th>Mã đặt bàn</th><th>Khách hàng</th><th>Ngày giờ</th><th>Số khách</th><th>Khu vực / Bàn</th><th>Đặt cọc</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="rows"><tr><td colspan="8">Đang tải...</td></tr></tbody></table></div></div></main></div>
+<script>
+let data=[];const labels={pending_deposit:'Chờ xác nhận',confirmed:'Đã xác nhận',seated:'Khách đã đến',completed:'Hoàn thành',cancelled:'Đã hủy',no_show:'Khách không đến'};
+const next={pending_deposit:[['confirmed','Xác nhận'],['cancelled','Từ chối']],confirmed:[['seated','Khách đã đến'],['no_show','Khách không đến'],['cancelled','Hủy đặt bàn']],seated:[['completed','Hoàn thành'] ]};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(Number(v||0));
+async function guard(){const r=await fetch('../backend/api/session.php',{credentials:'same-origin',cache:'no-store'});const u=await r.json();if(!u.loggedIn||!['staff','admin'].includes(String(u.role).toLowerCase())){location.href='../login.php';return false;}return true;}
+async function loadBookings(){try{const r=await fetch('../backend/api/staff_data.php?type=bookings',{credentials:'same-origin',cache:'no-store'});const d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Không tải được đặt bàn');data=d.rows||[];render();}catch(e){notice(e.message);}}
+function render(){const q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('filter').value;const rows=data.filter(b=>(!f||b.status===f)&&[b.booking_code,b.customer_name,b.customer_phone].join(' ').toLowerCase().includes(q));document.getElementById('rows').innerHTML=rows.length?rows.map(b=>`<tr><td><b>${esc(b.booking_code)}</b><small>${esc(b.created_at)}</small></td><td>${esc(b.customer_name)}<small>${esc(b.customer_phone)}</small>${b.note?`<small>Ghi chú: ${esc(b.note)}</small>`:''}</td><td>${new Date(b.booking_date+'T'+b.booking_time).toLocaleDateString('vi-VN')}<small>${String(b.booking_time).slice(0,5)}</small></td><td>${b.guest_count} người</td><td>${esc(b.area)}<small>${esc(b.table_label)}</small></td><td>${money(b.deposit_amount)}<small>${esc(b.deposit_status)}</small></td><td><span class="staff-status ${b.status}">${labels[b.status]||b.status}</span></td><td class="staff-actions">${(next[b.status]||[]).map(([s,t])=>`<button class="staff-action ${['cancelled','no_show'].includes(s)?'danger':''}" onclick="updateBooking(${b.id},'${s}','${t}')">${t}</button>`).join('')||'—'}</td></tr>`).join(''):'<tr><td colspan="8" class="staff-empty">Không tìm thấy đặt bàn phù hợp.</td></tr>';}
+async function updateBooking(id,status,label){if(!confirm('Anh/chị xác nhận thao tác: '+label+'?'))return;try{const r=await fetch('../backend/api/staff_data.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'update_booking',id,status})});const d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Cập nhật thất bại');notice(d.message);await loadBookings();}catch(e){notice(e.message);}}
+function notice(m){const n=document.getElementById('notice');n.textContent=m;n.hidden=false;}
+(async()=>{if(await guard()){const p=new URLSearchParams(location.search).get('status');if(p)document.getElementById('filter').value=p;loadBookings();}})();
+</script></body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Khu vực nhân viên - The Riverside</title><link rel="stylesheet" href="../css/style.css"></head><body>
+<div class="staff-layout">
+<aside class="sidebar">
+ <div class="staff-logo"><h2>The Riverside</h2><p>STAFF PORTAL</p></div>
+ <a href="dashboard.html" class="active">Tổng quan</a>
+ <a href="orders.html" >Quản lý đơn hàng</a>
+ <a href="bookings.html" >Quản lý đặt bàn</a>
+ <a href="reserve-table.html">Đặt bàn tại quầy</a><a href="take-order.html">Gọi món tại bàn</a>
+ <a href="../index.html">Về trang khách hàng</a>
+ <a href="../logout.php">Đăng xuất</a>
+</aside>
+
+<main class="content staff-content">
+ <div class="staff-heading"><div><h1 id="welcome">Tổng quan nhân viên</h1><p>Theo dõi công việc và xử lý yêu cầu mới của nhà hàng.</p></div><button class="staff-refresh" onclick="loadDashboard()">↻ Làm mới</button></div>
+ <div id="notice" class="staff-notice" hidden></div>
+ <section class="staff-stats">
+  <article class="staff-stat"><span>Đơn chờ xác nhận</span><strong id="orderPending">—</strong><a href="orders.html?status=pending">Xử lý đơn hàng →</a></article>
+  <article class="staff-stat"><span>Đơn đang thực hiện</span><strong id="orderProcessing">—</strong><a href="orders.html">Xem tiến độ →</a></article>
+  <article class="staff-stat"><span>Đặt bàn chờ xác nhận</span><strong id="bookingPending">—</strong><a href="bookings.html?status=pending_deposit">Xử lý đặt bàn →</a></article>
+  <article class="staff-stat"><span>Lượt đặt bàn hôm nay</span><strong id="todayBookings">—</strong><a href="bookings.html">Xem lịch đặt bàn →</a></article>
+ </section>
+ <section class="staff-panel"><div class="staff-panel-head"><h2>Đơn hàng mới nhất</h2><a href="orders.html">Xem tất cả</a></div><div class="staff-table-wrap"><table class="staff-data-table"><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Tổng tiền</th><th>Trạng thái</th><th>Thời gian</th></tr></thead><tbody id="recentOrders"><tr><td colspan="5">Đang tải dữ liệu...</td></tr></tbody></table></div></section>
+</main></div>
+<script>
+const money=v=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(Number(v||0));
+const labels={pending:'Chờ xác nhận',confirmed:'Đã xác nhận',preparing:'Đang chuẩn bị',ready:'Sẵn sàng',delivering:'Đang giao',completed:'Hoàn thành',cancelled:'Đã hủy'};
+async function guard(){const r=await fetch('../backend/api/session.php',{credentials:'same-origin',cache:'no-store'});const u=await r.json();if(!u.loggedIn||!['staff','admin'].includes(String(u.role).toLowerCase())){location.href='../login.php';return false;}document.getElementById('welcome').textContent='Xin chào, '+(u.name||'Nhân viên');return true;}
+async function loadDashboard(){const box=document.getElementById('notice');try{const r=await fetch('../backend/api/staff_data.php?type=dashboard',{credentials:'same-origin',cache:'no-store'});const d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Không tải được dữ liệu');document.getElementById('orderPending').textContent=d.orders.pending||0;document.getElementById('orderProcessing').textContent=d.orders.processing||0;document.getElementById('bookingPending').textContent=d.bookings.pending||0;document.getElementById('todayBookings').textContent=d.today_bookings||0;document.getElementById('recentOrders').innerHTML=d.recent_orders.length?d.recent_orders.map(o=>`<tr><td><b>${esc(o.order_code)}</b></td><td>${esc(o.customer_name)}</td><td>${money(o.total_amount)}</td><td><span class="staff-status ${o.order_status}">${labels[o.order_status]||o.order_status}</span></td><td>${new Date(o.created_at).toLocaleString('vi-VN')}</td></tr>`).join(''):'<tr><td colspan="5">Chưa có đơn hàng.</td></tr>';box.hidden=true;}catch(e){box.textContent=e.message;box.hidden=false;}}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+(async()=>{if(await guard())loadDashboard();})();
+</script></body></html>

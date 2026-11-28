@@ -1,0 +1,55 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quản lý đơn hàng - The Riverside</title><link rel="stylesheet" href="../css/style.css">
+<style>
+.admin-content{padding:28px}.admin-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.data-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.data-tools input,.data-tools select{padding:10px 12px;border:1px solid #ddd;border-radius:8px;min-width:220px}
+.data-panel{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 12px #0000000a}.data-table-wrap{overflow:auto}
+.data-table{width:100%;border-collapse:collapse;min-width:780px}.data-table th,.data-table td{padding:13px 12px;text-align:left;border-bottom:1px solid #eee;vertical-align:middle}.data-table th{background:#faf7f2;white-space:nowrap}
+.data-table td{font-size:14px}.data-empty{text-align:center!important;color:#777;padding:28px!important}.data-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#f2eee8;font-size:12px;white-space:nowrap}.data-status.good{background:#e7f5eb;color:#26713d}.data-status.warn{background:#fff2d9;color:#8a5a00}.data-status.bad{background:#fde9e7;color:#a32e24}
+.data-stats{display:grid;grid-template-columns:repeat(3,minmax(130px,1fr));gap:12px;margin-bottom:16px}.data-stat{background:#fff;padding:16px;border-radius:10px;box-shadow:0 2px 10px #00000008}.data-stat span{color:#777;font-size:13px}.data-stat b{display:block;font-size:25px;margin-top:5px;color:#39291f}
+.data-action{border:0;border-radius:7px;padding:7px 11px;background:#eee;cursor:pointer}.data-note{margin:10px 0;color:#8a4b20}
+.detail-modal{display:none;position:fixed;inset:0;background:#0008;z-index:30;align-items:center;justify-content:center;padding:16px}.detail-modal.open{display:flex}.detail-box{background:#fff;padding:22px;border-radius:12px;width:min(650px,100%);max-height:85vh;overflow:auto}.detail-box h2{margin-top:0}
+@media(max-width:650px){.admin-content{padding:16px}.data-stats{grid-template-columns:1fr}.data-panel{padding:12px}}
+</style>
+</head><body class="admin-body"><div class="admin-layout"><aside class="sidebar">
+<a class="logo" href="dashboard.html">The Riverside<small>ADMIN</small></a>
+<a href="dashboard.html">🏠 Dashboard</a><a href="foods.php">🍽 Món ăn</a>
+<a href="orders.html" class="active" aria-current="page">🧾 Đơn hàng</a><a href="promotions.php">🎟 Ưu đãi</a>
+<a href="bookings.html">🪑 Đặt bàn</a><a href="floorplan.html">🗺 Sơ đồ bàn</a>
+<a href="customers.html" >👥 Khách hàng</a><a href="staff.html" >👨‍💼 Nhân viên</a>
+<a href="reports.html">📊 Báo cáo thống kê</a><a href="../index.html">↩ Về website</a><a href="../logout.php">🚪 Đăng xuất</a></aside><main class="admin-main"><header class="admin-top"><b>Quản lý đơn hàng</b><span>👤 Admin</span></header><section class="admin-content">
+<div class="admin-title"><h1>Quản lý đơn hàng</h1><button class="data-action" onclick="loadData()">↻ Làm mới</button></div>
+<div class="data-stats"><div class="data-stat"><span>Tổng đơn hàng</span><b id="total">—</b></div><div class="data-stat"><span>Chờ xác nhận</span><b id="pending">—</b></div><div class="data-stat"><span>Hoàn thành</span><b id="completed">—</b></div></div>
+<div class="data-panel"><div class="data-tools"><input id="q" placeholder="Tìm mã đơn, tên hoặc SĐT..." oninput="render()"><select id="status" onchange="render()"><option value="">Tất cả trạng thái</option><option value="pending">Chờ xác nhận</option><option value="confirmed">Đã xác nhận</option><option value="preparing">Đang chuẩn bị</option><option value="ready">Sẵn sàng</option><option value="delivering">Đang giao</option><option value="completed">Hoàn thành</option><option value="cancelled">Đã hủy</option></select></div><div id="notice" class="data-note"></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Món đã đặt</th><th>Tổng tiền</th><th>Thanh toán</th><th>Trạng thái</th><th>Ngày đặt</th><th>Chi tiết</th></tr></thead><tbody id="rows"><tr><td colspan="8" class="data-empty">Đang tải dữ liệu...</td></tr></tbody></table></div></div>
+<div class="detail-modal" id="modal" onclick="if(event.target===this)closeDetail()"><div class="detail-box"><h2>Chi tiết đơn hàng</h2><div id="detail"></div><button class="data-action" onclick="closeDetail()">Đóng</button></div></div>
+</section></main></div><script>
+let data=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString('vi-VN')+'đ';
+const statusMap={pending:'Chờ xác nhận',confirmed:'Đã xác nhận',preparing:'Đang chuẩn bị',ready:'Sẵn sàng',delivering:'Đang giao',completed:'Hoàn thành',cancelled:'Đã hủy'};
+const payMap={unpaid:'Chưa thanh toán',pending:'Đang xử lý',paid:'Đã thanh toán',failed:'Thất bại',refunded:'Đã hoàn tiền'};
+function badge(s){let cls=['completed','paid'].includes(s)?'good':['pending','confirmed','preparing','ready','delivering','unpaid'].includes(s)?'warn':'bad';return `<span class="data-status ${cls}">${esc(statusMap[s]||payMap[s]||s)}</span>`}
+async function loadData(){ $('notice').textContent='';try{let r=await fetch('../backend/api/admin_data.php?type=orders');let d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Không tải được dữ liệu');data=d.rows||[];$('total').textContent=d.stats.total||0;$('pending').textContent=d.stats.pending||0;$('completed').textContent=d.stats.completed||0;render()}catch(e){$('notice').textContent=e.message;$('rows').innerHTML='<tr><td colspan="8" class="data-empty">Không thể tải đơn hàng.</td></tr>'}}
+function render(){let q=$('q').value.toLowerCase(),s=$('status').value;let a=data.filter(x=>(!s||x.order_status===s)&&(!q||[x.order_code,x.customer_name,x.customer_phone].some(v=>String(v||'').toLowerCase().includes(q))));$('rows').innerHTML=a.length?a.map(x=>`<tr><td><b>${esc(x.order_code)}</b></td><td>${esc(x.customer_name)}<br><small>${esc(x.customer_phone)}</small></td><td>${esc(x.items)}</td><td><b>${money(x.total_amount)}</b></td><td>${badge(x.payment_status)}</td><td>${badge(x.order_status)}</td><td>${esc(x.created_at)}</td><td><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="data-action" onclick="showDetail(${Number(x.id)})">Xem</button>${x.order_status==='pending'?`<button class="data-action" style="background:#79543a;color:#fff" onclick="confirmOrder(${Number(x.id)})">Xác nhận</button>`:''}${['confirmed','preparing','ready','delivering'].includes(x.order_status)?`<button class="data-action" style="background:#26713d;color:#fff" onclick="completeOrder(${Number(x.id)})">Hoàn thành</button>`:''}</div></td></tr>`).join(''):'<tr><td colspan="8" class="data-empty">Không có đơn hàng phù hợp.</td></tr>'}
+async function confirmOrder(id){
+ const x=data.find(v=>Number(v.id)===id);if(!x||x.order_status!=='pending')return;
+ if(!confirm('Xác nhận đơn hàng '+x.order_code+'?'))return;
+ try{
+  const r=await fetch('../backend/api/admin_data.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'confirm_order',order_id:id})});
+  const result=await r.json();if(!r.ok||!result.success)throw Error(result.message||'Không thể xác nhận đơn hàng');
+  $('notice').textContent=result.message;await loadData();
+ }catch(e){$('notice').textContent=e.message}
+}
+async function completeOrder(id){
+ const x=data.find(v=>Number(v.id)===id);if(!x||!['confirmed','preparing','ready','delivering'].includes(x.order_status))return;
+ if(!confirm('Đánh dấu đơn '+x.order_code+' là HOÀN THÀNH?'+(x.payment_method==='cod'?' Đơn COD sẽ được ghi nhận đã thanh toán.':'')))return;
+ try{
+  const r=await fetch('../backend/api/admin_data.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'complete_order',order_id:id})});
+  const result=await r.json();if(!r.ok||!result.success)throw Error(result.message||'Không thể hoàn thành đơn hàng');
+  $('notice').textContent=result.message;await loadData();
+ }catch(e){$('notice').textContent=e.message}
+}
+function showDetail(id){let x=data.find(v=>Number(v.id)===id);if(!x)return;$('detail').innerHTML=`<p><b>Mã đơn:</b> ${esc(x.order_code)}</p><p><b>Khách hàng:</b> ${esc(x.customer_name)} – ${esc(x.customer_phone)}</p><p><b>Địa điểm phục vụ:</b> ${esc(x.service_location)}</p><p><b>Món đã đặt:</b> ${esc(x.items)}</p><p><b>Tạm tính:</b> ${money(x.subtotal)}</p><p><b>Giảm giá:</b> ${money(x.discount_amount)}</p><p><b>Tổng thanh toán:</b> ${money(x.total_amount)}</p><p><b>Phương thức:</b> ${esc(x.payment_method)}</p><p><b>Thanh toán:</b> ${esc(payMap[x.payment_status]||x.payment_status)}</p><p><b>Trạng thái đơn:</b> ${esc(statusMap[x.order_status]||x.order_status)}</p><p><b>Ngày tạo:</b> ${esc(x.created_at)}</p>`;$('modal').classList.add('open')}
+function closeDetail(){$('modal').classList.remove('open')}
+loadData();
+</script></body></html>

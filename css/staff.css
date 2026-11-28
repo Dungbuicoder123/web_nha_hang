@@ -1,0 +1,271 @@
+/* =====================================================
+   STAFF - DÙNG CHUNG CHO DASHBOARD, ORDERS, BOOKINGS
+===================================================== */
+/* =========================
+   STAFF LAYOUT
+========================= */
+.staff-layout {
+    display: flex;
+    min-height: 100vh;
+}
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+    width: 250px;
+    background: #30231d;
+    color: white;
+    padding: 25px 0;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+/* LOGO */
+.staff-logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+.staff-logo h2 {
+    margin: 0;
+    color: #c69c5b;
+}
+.staff-logo p {
+    margin: 5px;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+/* MENU */
+.sidebar a {
+    display: block;
+    padding: 16px 25px;
+    color: white;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.sidebar a:hover, .sidebar a.active {
+    background: #c69c5b;
+}
+/* =========================
+   CONTENT
+========================= */
+.content {
+    flex: 1;
+    padding: 35px;
+    box-sizing: border-box;
+}
+.content h1 {
+    color: #30231d;
+}
+/* =========================
+   DASHBOARD
+========================= */
+.page-title {
+    margin-bottom: 30px;
+}
+.page-title p {
+    color: #777;
+}
+/* THỐNG KÊ */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+.stat-card h3 {
+    margin: 0 0 15px;
+    color: #555;
+}
+.stat-number {
+    font-size: 38px;
+    font-weight: bold;
+    color: #c69c5b;
+}
+/* NÚT NHANH */
+.quick-actions {
+    margin-top: 35px;
+    display: flex;
+    gap: 15px;
+}
+.quick-actions a {
+    padding: 13px 20px;
+    background: #c69c5b;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+.quick-actions a:hover {
+    background: #a98249;
+}
+/* =========================
+   ORDER TABLE
+========================= */
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.order-table th, .order-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+.order-table th {
+    background: #30231d;
+    color: white;
+}
+.order-table tr:hover {
+    background: #faf7f2;
+}
+/* =========================
+   BOOKING TABLE
+========================= */
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.booking-table th, .booking-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+.booking-table th {
+    background: #30231d;
+    color: white;
+}
+.booking-table tr:hover {
+    background: #faf7f2;
+}
+/* =========================
+   STATUS
+========================= */
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    display: inline-block;
+}
+.pending {
+    background: #fff0c2;
+    color: #8a6500;
+}
+.confirmed {
+    background: #d9f4df;
+    color: #23733a;
+}
+.cancelled {
+    background: #f8d7da;
+    color: #842029;
+}
+/* =========================
+   BUTTON
+========================= */
+.btn-confirm {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 5px;
+    background: #4caf50;
+    color: white;
+    cursor: pointer;
+}
+.btn-cancel {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 5px;
+    background: #c0392b;
+    color: white;
+    cursor: pointer;
+}
+.btn-confirm:hover, .btn-cancel:hover {
+    opacity: 0.85;
+}
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 210px;
+    }
+    .content {
+        padding: 25px;
+        overflow-x: auto;
+    }
+    .order-table, .booking-table {
+        min-width: 800px;
+    }
+}
+@media (max-width: 600px) {
+    .staff-layout {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px 0;
+    }
+    .staff-logo {
+        margin-bottom: 15px;
+    }
+    .sidebar a {
+        display: inline-block;
+        padding: 12px 15px;
+    }
+    .content {
+        padding: 20px;
+    }
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    .quick-actions {
+        flex-direction: column;
+    }
+}
+
+
+/* STAFF PORTAL - GIAO DIỆN VẬN HÀNH */
+.staff-content { background:#f7f5f1; min-width:0; }
+.staff-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:24px; }
+.staff-heading h1 { margin:0 0 8px; font-size:30px; }
+.staff-heading p { margin:0; color:#777; }
+.staff-refresh { border:0; border-radius:8px; padding:11px 16px; background:#30231d; color:#fff; cursor:pointer; font-weight:600; }
+.staff-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:24px 0; }
+.staff-stat { background:#fff; border:1px solid #eee8df; border-radius:13px; padding:22px; box-shadow:0 4px 16px rgba(48,35,29,.04); }
+.staff-stat span { display:block; color:#777; font-size:14px; }
+.staff-stat strong { display:block; color:#30231d; font-size:34px; margin:10px 0; }
+.staff-stat a,.staff-panel-head a { color:#9b713b; text-decoration:none; font-weight:600; font-size:13px; }
+.staff-panel { background:#fff; border:1px solid #eee8df; border-radius:13px; padding:20px; margin-top:20px; }
+.staff-panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.staff-panel-head h2 { margin:0; font-size:19px; color:#30231d; }
+.staff-toolbar { display:flex; gap:12px; margin:18px 0; }
+.staff-toolbar input,.staff-toolbar select { border:1px solid #ddd4ca; border-radius:8px; padding:11px 13px; background:#fff; min-height:42px; }
+.staff-toolbar input { flex:1; min-width:220px; }
+.staff-table-wrap { width:100%; overflow-x:auto; }
+.staff-data-table { width:100%; border-collapse:collapse; min-width:950px; font-size:13px; }
+.staff-data-table th { text-align:left; padding:13px 12px; color:#fff; background:#30231d; white-space:nowrap; }
+.staff-data-table td { padding:13px 12px; border-bottom:1px solid #eee; vertical-align:top; line-height:1.5; }
+.staff-data-table tr:hover td { background:#fcfaf7; }
+.staff-data-table small { display:block; color:#888; margin-top:4px; }
+.staff-status { display:inline-block; padding:5px 9px; border-radius:20px; white-space:nowrap; background:#eee; color:#555; font-size:12px; }
+.staff-status.pending,.staff-status.pending_deposit { background:#fff0c2; color:#8a6500; }
+.staff-status.confirmed,.staff-status.ready,.staff-status.seated { background:#d9f4df; color:#23733a; }
+.staff-status.preparing,.staff-status.delivering { background:#dcecff; color:#245b91; }
+.staff-status.completed { background:#e3f2e5; color:#286b35; }
+.staff-status.cancelled,.staff-status.no_show { background:#f8d7da; color:#842029; }
+.staff-actions { min-width:135px; }
+.staff-action { display:block; width:100%; border:0; border-radius:6px; padding:7px 9px; margin:0 0 6px; background:#c69c5b; color:#fff; cursor:pointer; font-size:12px; font-weight:600; }
+.staff-action:hover,.staff-refresh:hover { opacity:.86; }
+.staff-action.danger { background:#b94338; }
+.staff-empty { text-align:center; color:#888; padding:28px!important; }
+.staff-notice { padding:12px 15px; border-radius:8px; margin:14px 0; background:#fff0c2; color:#795800; }
+@media(max-width:1100px){.staff-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:650px){.staff-heading{align-items:flex-start; flex-direction:column}.staff-stats{grid-template-columns:1fr}.staff-toolbar{flex-direction:column}.staff-toolbar input{min-width:0}.staff-panel{padding:12px}}

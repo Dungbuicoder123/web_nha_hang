@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quản lý đơn hàng - The Riverside</title><link rel="stylesheet" href="../css/style.css"></head><body>
+<div class="staff-layout">
+<aside class="sidebar">
+ <div class="staff-logo"><h2>The Riverside</h2><p>STAFF PORTAL</p></div>
+ <a href="dashboard.html" >Tổng quan</a>
+ <a href="orders.html" class="active">Quản lý đơn hàng</a>
+ <a href="bookings.html" >Quản lý đặt bàn</a>
+ <a href="reserve-table.html">Đặt bàn tại quầy</a><a href="take-order.html">Gọi món tại bàn</a>
+ <a href="../index.html">Về trang khách hàng</a>
+ <a href="../logout.php">Đăng xuất</a>
+</aside>
+
+<main class="content staff-content"><div class="staff-heading"><div><h1>Quản lý đơn hàng</h1><p>Tiếp nhận, chuẩn bị và cập nhật tiến độ đơn hàng.</p></div><button class="staff-refresh" onclick="loadOrders()">↻ Làm mới</button></div>
+<div id="notice" class="staff-notice" hidden></div>
+<div class="staff-toolbar"><input id="search" type="search" placeholder="Tìm mã đơn, tên hoặc số điện thoại..." oninput="render()"><select id="filter" onchange="render()"><option value="">Tất cả trạng thái</option><option value="pending">Chờ xác nhận</option><option value="confirmed">Đã xác nhận</option><option value="preparing">Đang chuẩn bị</option><option value="ready">Sẵn sàng</option><option value="delivering">Đang giao</option><option value="completed">Hoàn thành</option><option value="cancelled">Đã hủy</option></select></div>
+<div class="staff-panel"><div class="staff-table-wrap"><table class="staff-data-table"><thead><tr><th>Mã đơn / Thời gian</th><th>Khách hàng</th><th>Món ăn</th><th>Địa điểm</th><th>Tổng tiền</th><th>Thanh toán</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="rows"><tr><td colspan="8">Đang tải...</td></tr></tbody></table></div></div></main></div>
+<script>
+let data=[];const labels={pending:'Chờ xác nhận',confirmed:'Đã xác nhận',preparing:'Đang chuẩn bị',ready:'Sẵn sàng',delivering:'Đang giao',completed:'Hoàn thành',cancelled:'Đã hủy'};
+const next={pending:[['confirmed','Xác nhận'],['cancelled','Từ chối']],confirmed:[['preparing','Bắt đầu chuẩn bị'],['cancelled','Hủy đơn']],preparing:[['ready','Đánh dấu sẵn sàng']],ready:[['delivering','Bắt đầu giao'],['completed','Hoàn tất']],delivering:[['completed','Hoàn tất']]};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(Number(v||0));
+async function guard(){const r=await fetch('../backend/api/session.php',{credentials:'same-origin',cache:'no-store'});const u=await r.json();if(!u.loggedIn||!['staff','admin'].includes(String(u.role).toLowerCase())){location.href='../login.php';return false;}return true;}
+async function loadOrders(){try{const r=await fetch('../backend/api/staff_data.php?type=orders',{credentials:'same-origin',cache:'no-store'});const d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Không tải được đơn hàng');data=d.rows||[];render();}catch(e){notice(e.message);}}
+function render(){const q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('filter').value;const rows=data.filter(o=>(!f||o.order_status===f)&&[o.order_code,o.customer_name,o.customer_phone].join(' ').toLowerCase().includes(q));document.getElementById('rows').innerHTML=rows.length?rows.map(o=>`<tr><td><b>${esc(o.order_code)}</b><small>${new Date(o.created_at).toLocaleString('vi-VN')}</small></td><td>${esc(o.customer_name)}<small>${esc(o.customer_phone)}</small></td><td>${esc(o.items)}${o.customer_note?`<small>Ghi chú: ${esc(o.customer_note)}</small>`:''}</td><td>${esc(o.service_location)}</td><td><b>${money(o.total_amount)}</b></td><td>${esc(o.payment_method)}<small>${esc(o.payment_status)}</small></td><td><span class="staff-status ${o.order_status}">${labels[o.order_status]||o.order_status}</span></td><td class="staff-actions">${(next[o.order_status]||[]).map(([s,t])=>`<button class="staff-action ${s==='cancelled'?'danger':''}" onclick="updateOrder(${o.id},'${s}','${t}')">${t}</button>`).join('')||'—'}</td></tr>`).join(''):'<tr><td colspan="8" class="staff-empty">Không tìm thấy đơn hàng phù hợp.</td></tr>';}
+async function updateOrder(id,status,label){if(!confirm('Anh/chị xác nhận thao tác: '+label+'?'))return;try{const r=await fetch('../backend/api/staff_data.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'update_order',id,status})});const d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Cập nhật thất bại');notice(d.message);await loadOrders();}catch(e){notice(e.message);}}
+function notice(m){const n=document.getElementById('notice');n.textContent=m;n.hidden=false;}
+(async()=>{if(await guard()){const p=new URLSearchParams(location.search).get('status');if(p)document.getElementById('filter').value=p;loadOrders();}})();
+</script></body></html>

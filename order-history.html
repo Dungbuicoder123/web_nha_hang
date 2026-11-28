@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Lịch sử đơn hàng | The Riverside
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/pages/order-history.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container nav">
+    <a class="logo" href="index.html">
+     The Riverside
+     <small>
+      RESTAURANT
+     </small>
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Trang chủ
+     </a>
+     <a href="menu.html">
+      Thực đơn
+     </a>
+     <a href="search.html">
+      Tìm kiếm
+     </a>
+     <a href="booking.html">
+      Đặt bàn
+     </a>
+     <a href="profile.html">
+      Tài khoản
+     </a>
+    </nav>
+    <nav class="nav-btn">
+     <a class="btn btn-gold" href="register.php">
+      Đăng ký
+     </a>
+     <a class="btn btn-outline" href="login.php">
+      Đăng nhập
+     </a>
+    </nav>
+   </div>
+  </header>
+  <div class="page-head">
+   <h1>
+    Lịch sử đơn hàng
+   </h1>
+   <p>
+    Theo dõi các đơn hàng của anh tại The Riverside
+   </p>
+  </div>
+  <main class="section">
+   <div class="container">
+    <div class="order-history-layout">
+     <aside class="order-history-menu">
+      <div class="avatar">
+       <img alt="Ảnh đại diện" id="orderHistoryAvatar" src="uploads/foods/default-avatar.svg"/>
+      </div>
+      <h3 id="orderHistoryName">
+       Đang tải...
+      </h3>
+      <a href="profile.html#profileDetails">
+       Thông tin cá nhân
+      </a>
+      <a class="active" href="profile.html#orderHistory">
+       Lịch sử đơn
+      </a>
+      <a href="booking-history.html">
+       Lịch sử đặt bàn
+      </a>
+      <a href="profile.html#changePassword">
+       Đổi mật khẩu
+      </a>
+      <a href="logout.php">
+       Đăng xuất
+      </a>
+     </aside>
+     <section class="order-history-content">
+      <h2>
+       Các đơn hàng
+      </h2>
+      <p class="order-history-intro">
+       Danh sách đơn hàng được lấy trực tiếp từ cơ sở dữ liệu và chỉ hiển thị đơn thuộc tài khoản đang đăng nhập.
+      </p>
+      <div class="order-list" id="orderList">
+       <div class="order-empty">
+        Đang tải lịch sử đơn hàng...
+       </div>
+      </div>
+      <div class="order-actions">
+       <a class="btn btn-gold" href="menu.html">
+        Đặt món mới
+       </a>
+      </div>
+     </section>
+    </div>
+   </div>
+  </main>
+  <footer class="footer">
+   <div class="container footer-grid">
+    <div>
+     <div class="logo" style="color:white">
+      The Riverside
+      <small>
+       RESTAURANT
+      </small>
+     </div>
+     <p>
+      Không gian ẩm thực hiện đại, phục vụ những món ăn được chọn lọc từ nguyên liệu tươi ngon.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Khám phá
+     </h3>
+     <p>
+      <a href="menu.html">
+       Thực đơn
+      </a>
+     </p>
+     <p>
+      <a href="booking.html">
+       Đặt bàn
+      </a>
+     </p>
+     <p>
+      <a href="search.html">
+       Tìm kiếm
+      </a>
+     </p>
+    </div>
+    <div>
+     <h3>
+      Liên hệ
+     </h3>
+     <p>
+      123 Nguyễn Văn Linh, TP.HCM
+     </p>
+     <p>
+      028 1234 5678
+     </p>
+    </div>
+    <div>
+     <h3>
+      Giờ mở cửa
+     </h3>
+     <p>
+      10:00 - 22:00
+     </p>
+     <p>
+      Tất cả các ngày trong tuần
+     </p>
+    </div>
+   </div>
+  </footer>
+  <script>
+   (async function loadOrderHistory(){
+ const list=document.getElementById('orderList');
+ const statusLabels={
+  pending:'Chờ xác nhận',confirmed:'Đã xác nhận',preparing:'Đang chuẩn bị',
+  ready:'Sẵn sàng',delivering:'Đang giao / phục vụ',completed:'Hoàn thành',cancelled:'Đã hủy'
+ };
+ const paymentLabels={unpaid:'Chưa thanh toán',pending:'Đang chờ thanh toán',paid:'Đã thanh toán',refunded:'Đã hoàn tiền',failed:'Thanh toán thất bại'};
+ try{
+  const sessionResponse=await fetch('backend/api/session.php',{credentials:'same-origin',cache:'no-store'});
+  const user=await sessionResponse.json();
+  if(!sessionResponse.ok||!user.loggedIn){window.location.replace('login.php');return;}
+  document.getElementById('orderHistoryName').textContent=user.name||'Khách hàng';
+  document.getElementById('orderHistoryAvatar').src=user.avatar||'uploads/foods/default-avatar.svg';
+
+  const response=await fetch('backend/api/my_orders.php',{credentials:'same-origin',cache:'no-store'});
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||'Không thể tải lịch sử đơn hàng.');
+  list.replaceChildren();
+  if(!result.orders||!result.orders.length){
+   const empty=document.createElement('div');empty.className='order-empty';
+   empty.textContent='Anh chưa có đơn hàng nào.';
+   list.appendChild(empty);return;
+  }
+  result.orders.forEach(order=>{
+   const card=document.createElement('article');card.className='order-card';
+   const head=document.createElement('div');head.className='order-card-head';
+   const code=document.createElement('div');code.className='order-code';code.textContent=order.order_code||('Đơn hàng #'+order.id);
+   const status=document.createElement('span');status.className='order-status '+(order.order_status==='completed'?'success':(order.order_status==='cancelled'?'cancel':''));
+   status.textContent=statusLabels[order.order_status]||order.order_status||'Chưa xác định';
+   head.append(code,status);
+   const meta=document.createElement('div');meta.className='order-meta';
+   const created=order.created_at?new Date(String(order.created_at).replace(' ','T')).toLocaleString('vi-VN'):'—';
+   const values=[
+    ['Ngày đặt',created],
+    ['Tổng tiền',Number(order.total_amount||0).toLocaleString('vi-VN')+'đ'],
+    ['Món đã đặt',order.item_summary||'—'],
+    ['Địa điểm nhận / phục vụ',order.service_location||'—'],
+    ['Người nhận',order.customer_name||'—'],
+    ['Số điện thoại',order.customer_phone||'—'],
+    ['Phương thức thanh toán',order.payment_method||'—'],
+    ['Trạng thái thanh toán',paymentLabels[order.payment_status]||order.payment_status||'—']
+   ];
+   values.forEach(([label,value])=>{
+    const cell=document.createElement('div');cell.textContent=label;
+    const strong=document.createElement('strong');strong.textContent=value;
+    cell.appendChild(strong);meta.appendChild(cell);
+   });
+   card.append(head,meta);list.appendChild(card);
+  });
+ }catch(error){
+  list.replaceChildren();const box=document.createElement('div');box.className='order-error';box.textContent=error.message||'Đã xảy ra lỗi khi tải đơn hàng.';list.appendChild(box);
+ }
+})();
+  </script>
+  <script src="js/auth.js">
+  </script>
+ </body>
+</html>

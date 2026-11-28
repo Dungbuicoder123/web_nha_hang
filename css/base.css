@@ -1,0 +1,337 @@
+/* thiết lập chung web */
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0
+}
+/* thiết lập màu sẵn */
+:root {
+    --brown:#3b2a20;
+    --gold:#b8893c;
+    --cream:#f7f2e9;
+    --light:#fffdf9;
+    --text:#29231f;
+    --muted:#776f68;
+    --border:#e8dfd3;
+    --green:#2e8b57;
+    --red:#c75454;
+    --shadow:0 8px 25px rgba(60,42,25,.08)
+}
+/* thiết lập font và màu chữ */
+body {
+    font-family:Arial,Helvetica,sans-serif;
+    color:var(--text);
+    background:var(--cream);
+    line-height:1.6
+}
+a {
+    text-decoration:none;
+    color:inherit
+}
+img {
+    max-width:100%;
+    display:block
+}
+/* giới hạn độ rộng nội dung */
+.container {
+    width:min(1180px,92%);
+    margin:auto
+}
+/* cố định header */
+.header {
+    background:#fffdf9;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:10
+}
+/* sử dụng flex để hiển thị logo và menu trên 1 hàng */
+.nav {
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px
+}
+.logo {
+    font-family:Georgia,serif;
+    font-size:24px;
+    font-weight:bold;
+    color:var(--brown)
+}
+.logo small {
+    display:block;
+    font:10px Arial;
+    letter-spacing:3px;
+    color:var(--gold)
+}
+.nav-links {
+    display:flex;
+    gap:24px;
+    align-items:center
+}
+.nav-btn {
+    display:flex;
+    gap:24px;
+    align-items:center
+}
+.btn-gold {
+    background-color: #d4af37;
+    color: white;
+    border: 1px solid #d4af37;
+    transition: 0.3s;
+}
+.btn-gold:hover {
+    background-color: #b8941f;
+    border-color: #b8941f;
+    transform: translateY(-2px);
+}
+.btn-outline {
+    background-color: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    transition: 0.3s;
+}
+.btn-outline:hover {
+    background-color: #d4af37;
+    color: white;
+    transform: translateY(-2px);
+}
+/* hover để đổi màu chữ */
+.nav-links a:hover {
+    color:var(--gold)
+}
+/* thiết lập chung các nút = btn */
+.btn {
+    display:inline-block;
+    padding:12px 22px;
+    border-radius:7px;
+    border:0;
+    cursor:pointer;
+    font-weight:bold
+}
+/* tạo kiểu nút  */
+.btn-gold {
+    background:var(--gold);
+    color:white
+}
+.btn-dark {
+    background:var(--brown);
+    color:white
+}
+.btn-outline {
+    border:1px solid var(--gold);
+    color:var(--gold);
+    background:transparent
+}
+/* căn giữa nội dung trong hero theo chiều dọc bằng display và align-item */
+.hero {
+    min-height:520px;
+    background:linear-gradient(90deg,rgba(30,20,12,.82),rgba(30,20,12,.2)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover;
+    display:flex;
+    align-items:center;
+    color:white
+}
+.hero-content {
+    max-width:650px
+}
+.eyebrow {
+    color:#e5bf76;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+    font-weight:bold
+}
+/* tiêu đề của hero */
+.hero h1 {
+    font:52px Georgia,serif;
+    line-height:1.1;
+    margin:15px 0
+}
+.hero p {
+    max-width:580px;
+    margin-bottom:25px;
+    color:#f4eee7
+}
+/* css thanh đặt bàn */
+.booking-bar {
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    display:grid;
+    grid-template-columns:repeat(4,1fr) auto;
+    gap:12px;
+    margin-top:-35px;
+    position:relative
+}
+/* định dạng ô nhập và chọn của thanh đặt bàn */
+.input,.select {
+    width:100%;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    background:white
+}
+/* định dạng phần món nổi bật*/
+.section {
+    padding:70px 0
+}
+.section-title {
+    text-align:center;
+    margin-bottom:35px
+}
+.section-title h2 {
+    font:36px Georgia,serif;
+    color:var(--brown)
+}
+.section-title p {
+    color:var(--muted);
+    margin-top:8px
+}
+/* grid để sắp xếp các món ăn*/
+.grid {
+    display:grid;
+    gap:20px
+}
+/* grid món nổi bật */
+.grid-4 {
+    grid-template-columns:repeat(4,1fr)
+}
+/* grid món trong thực đơn*/
+.grid-3 {
+    grid-template-columns:repeat(3,1fr)
+}
+/* grid này cho vui */
+.grid-2 {
+    grid-template-columns:repeat(2,1fr)
+}
+/* thẻ của mỗi món */
+.card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:var(--shadow)
+}
+.card-body {
+    padding:18px
+}
+/* ảnh món trong thẻ */
+.food-img {
+    height:190px;
+    width:100%;
+    object-fit:cover
+}
+.food-card h3 {
+    font:21px Georgia,serif;
+    margin-bottom:5px
+}
+.price {
+    color:var(--gold);
+    font-weight:bold
+}
+/* phần css danh mục món */
+.category-card {
+    text-align:center;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden
+}
+.category-card img {
+    height:140px;
+    object-fit:cover;
+    width:100%
+}
+.category-card div {
+    padding:12px;
+    font-weight:bold
+}
+/* css phần khuyến mãi có 2 cột */
+.promo {
+    background:var(--brown);
+    color:white;
+    border-radius:14px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center
+}
+.promo img {
+    height:300px;
+    width:100%;
+    object-fit:cover
+}
+.promo-content {
+    padding:40px
+}
+/* css phần footer */
+.footer {
+    background:#211914;
+    color:#ddd;
+    padding:50px 0;
+    margin-top:40px
+}
+.footer-grid {
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:30px
+}
+.footer h3 {
+    color:white;
+    margin-bottom:12px
+}
+/* định dạng đầu trang */
+.page-head {
+    background:var(--brown);
+    color:white;
+    padding:55px 0;
+    text-align:center
+}
+.page-head h1 {
+    font:40px Georgia,serif
+}
+/* css trang login,register */
+.form-page {
+    min-height:75vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:50px 0
+}
+.form-card {
+    width:min(500px,94%);
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:var(--shadow)
+}
+.form-card h1 {
+    text-align:center;
+    font:32px Georgia,serif;
+    margin-bottom:25px;
+    color:var(--brown)
+}
+.form-group {
+    margin-bottom:16px
+}
+.form-group label {
+    display:block;
+    font-weight:bold;
+    margin-bottom:6px
+}
+.form-row {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px
+}
+.checkbox {
+    display:flex;
+    gap:8px;
+    align-items:center;
+    margin:12px 0
+}
+.text-link {
+    color:var(--gold)
+}

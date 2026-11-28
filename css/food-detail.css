@@ -1,0 +1,36 @@
+/* css trang chi tiết món  */
+.detail {
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:40px;
+    background:white;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:var(--shadow)
+}
+.detail-img {
+    height:450px;
+    object-fit:cover;
+    width:100%;
+    border-radius:10px
+}
+.detail h1 {
+    font:40px Georgia,serif;
+    color:var(--brown);
+    margin-bottom:10px
+}
+.detail .big-price {
+    font-size:24px;
+    color:var(--gold);
+    font-weight:bold;
+    margin:15px 0
+}
+.qty {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:20px 0
+}
+.qty input {
+    width:70px
+}

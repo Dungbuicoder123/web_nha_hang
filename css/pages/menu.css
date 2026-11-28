@@ -1,0 +1,92 @@
+.food-actions {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:14px;
+    flex-wrap:wrap
+}
+.food-actions .btn {
+    cursor:pointer;
+    border:0;
+    font:inherit
+}
+.floating-cart {
+    position:fixed;
+    right:22px;
+    top:42%;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#173f35;
+    color:#fff;
+    text-decoration:none;
+    padding:13px 15px;
+    border-radius:999px;
+    box-shadow:0 8px 24px #0003;
+    font-weight:700;
+    transition:transform .2s,background .2s
+}
+.floating-cart:hover {
+    transform:scale(1.05);
+    background:#225748
+}
+.cart-icon {
+    font-size:23px
+}
+.cart-count {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:23px;
+    height:23px;
+    padding:0 5px;
+    background:#d8ad55;
+    color:#17251f;
+    border-radius:50%;
+    font-size:12px;
+    font-weight:800
+}
+.flying-food {
+    position:fixed;
+    z-index:2000;
+    width:76px;
+    height:76px;
+    object-fit:cover;
+    border-radius:50%;
+    pointer-events:none;
+    box-shadow:0 6px 20px #0004;
+    will-change:left,top,width,height,opacity;
+    transform:translate(-50%,-50%)
+}
+@media(max-width:600px) {
+    .floating-cart {
+        right:10px;
+        top:auto;
+        bottom:18px;
+        padding:11px 12px
+    }
+    .cart-label {
+        display:none
+    }
+}
+
+
+.food-rating-summary{color:#a87518;font-weight:700;font-size:14px;margin:8px 0}
+.rating-panel{margin:24px 0;padding:20px;background:#fffaf1;border:1px solid #eadfc9;border-radius:14px}
+.rating-panel h2{font-size:22px;margin:0 0 8px;color:#173f35}
+.rating-form{display:grid;gap:10px;margin-top:16px}
+.rating-stars{display:flex;gap:5px}
+.rating-stars button{border:0;background:transparent;color:#c9c2b5;font-size:32px;line-height:1;cursor:pointer;padding:2px}
+.rating-stars button.selected{color:#e0a526}
+.rating-stars button:focus-visible{outline:2px solid #173f35;outline-offset:3px;border-radius:5px}
+#ratingComment{width:100%;min-height:86px;padding:11px;border:1px solid #d8d1c5;border-radius:8px;font:inherit;resize:vertical}
+#submitRating{justify-self:start}
+#ratingMessage{margin:0;font-size:14px}
+.rating-reviews{display:grid;gap:12px;margin-top:18px}
+.rating-review{padding:13px 0;border-top:1px solid #eadfc9}
+.rating-review-heading{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rating-review-stars{color:#d69a1c;letter-spacing:2px}
+.rating-review p{margin:7px 0;color:#514d46;white-space:pre-wrap}
+.rating-review small{color:#888}

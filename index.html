@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   The Riverside Restaurant
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container nav">
+    <a class="logo" href="index.html">
+     The Riverside
+     <small>
+      RESTAURANT
+     </small>
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Trang chủ
+     </a>
+     <a href="menu.html">
+      Thực đơn
+     </a>
+     <a href="search.html">
+      Tìm kiếm
+     </a>
+     <a href="booking.html">
+      Đặt bàn
+     </a>
+     <a href="profile.html">
+      Tài khoản
+     </a>
+    </nav>
+    <nav class="nav-btn">
+     <a class="btn btn-gold" href="register.php">
+      đăng ký
+     </a>
+     <a class="btn btn-outline" href="login.php">
+      đăng nhập
+     </a>
+     <nav>
+     </nav>
+    </nav>
+   </div>
+  </header>
+  <section class="hero">
+   <div class="container hero-content">
+    <div class="eyebrow">
+     Ẩm thực tinh hoa
+    </div>
+    <h1>
+     Trải nghiệm hương vị độc đáo tại nhà hàng của chúng tôi
+    </h1>
+    <p>
+     Khám phá thực đơn được chế biến từ những nguyên liệu
+            tươi ngon trong không gian sang trọng và ấm cúng.
+    </p>
+    <a class="btn btn-outline" href="menu.html" style="color:white;border-color:white">
+     Xem thực đơn
+    </a>
+   </div>
+  </section>
+  <div class="container">
+   <form autocomplete="off" class="booking-bar" id="homeBookingSearch">
+    <input aria-label="Ngày đặt bàn" class="input" id="homeBookingDate" required="" type="date"/>
+    <input aria-label="Giờ đặt bàn" class="input" id="homeBookingTime" max="21:30" min="10:00" required="" type="time"/>
+    <select aria-label="Số khách" class="select" id="homeGuestCount">
+     <option value="2">
+      2 khách
+     </option>
+     <option value="4">
+      4 khách
+     </option>
+     <option value="6">
+      6 khách
+     </option>
+     <option value="8">
+      8 khách
+     </option>
+    </select>
+    <select aria-label="Khu vực" class="select" id="homeArea">
+     <option value="Trong nhà">
+      Trong nhà
+     </option>
+     <option value="Ngoài trời">
+      Ngoài trời
+     </option>
+    </select>
+    <button class="btn btn-gold" type="submit">
+     Tìm bàn
+    </button>
+   </form>
+  </div>
+  <section class="section">
+   <div class="container">
+    <div class="section-title">
+     <h2>
+      Danh mục món ăn
+     </h2>
+     <p>
+      Khám phá thực đơn đa dạng của nhà hàng
+     </p>
+    </div>
+    <div class="grid grid-4">
+     <a class="category-card" href="search.html?keyword=Khai%20v%E1%BB%8B">
+      <img src="uploads/foods/khaivi.jpg"/>
+      <div>
+       Khai vị
+      </div>
+     </a>
+     <a class="category-card" href="search.html?keyword=M%C3%B3n%20ch%C3%ADnh">
+      <img src="uploads/foods/monchinh.jpg"/>
+      <div>
+       Món chính
+      </div>
+     </a>
+     <a class="category-card" href="search.html?keyword=H%E1%BA%A3i%20s%E1%BA%A3n">
+      <img src="uploads/foods/haisan.jpg"/>
+      <div>
+       Hải sản
+      </div>
+     </a>
+     <a class="category-card" href="search.html?keyword=Tr%C3%A1ng%20mi%E1%BB%87ng">
+      <img src="uploads/foods/trangmieng.jpg"/>
+      <div>
+       Tráng miệng
+      </div>
+     </a>
+    </div>
+   </div>
+  </section>
+  <section class="section featured-section" style="background:#fff">
+  <div class="container">
+    <div class="section-title">
+      <h2>Món ăn nổi bật</h2>
+      <p>Những món được khách hàng yêu thích</p>
+    </div>
+    <div class="featured-carousel" aria-label="Danh sách món ăn nổi bật">
+      <button class="featured-arrow featured-prev" id="featuredPrev" type="button" aria-label="Xem các món trước" disabled>‹</button>
+      <div class="featured-viewport" id="featuredViewport">
+        <div class="featured-track" id="featuredTrack">
+          <p class="featured-loading">Đang tải món nổi bật...</p>
+        </div>
+      </div>
+      <button class="featured-arrow featured-next" id="featuredNext" type="button" aria-label="Xem các món tiếp theo">›</button>
+    </div>
+    <p class="featured-empty" id="featuredEmpty" hidden>Hiện chưa có món ăn nổi bật.</p>
+  </div>
+</section>
+  <section class="section">
+   <div class="container">
+    <div class="promo">
+     <img src="uploads/foods/cahoismthsmth.jpg"/>
+     <div class="promo-content">
+      <div class="eyebrow">
+       Ưu đãi đặc biệt
+      </div>
+      <h2 style="font:36px Georgia;margin:10px 0">
+       Thưởng thức ẩm thực với ưu đãi hấp dẫn
+      </h2>
+      <p>
+       Giảm 15% cho nhóm từ 4 người trong khung giờ 17:00 - 19:00.
+      </p>
+      <br/>
+      <a class="btn btn-gold" href="booking.html?offer=happyhour15">
+       Đặt bàn ngay
+      </a>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="section" style="background:white">
+   <div class="container">
+    <div class="section-title">
+     <h2>
+      Về chúng tôi
+     </h2>
+     <p>
+      Không gian sang trọng, nguyên liệu tươi ngon và dịch vụ tận tâm.
+     </p>
+    </div>
+   </div>
+  </section>
+  <footer class="footer">
+   <div class="container footer-grid">
+    <div>
+     <div class="logo" style="color:white">
+      The Riverside
+      <small>
+       RESTAURANT
+      </small>
+     </div>
+     <p>
+      Không gian ẩm thực hiện đại, phục vụ những món ăn được chọn lọc
+                từ nguyên liệu tươi ngon.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Khám phá
+     </h3>
+     <p>
+      <a href="menu.html">
+       Thực đơn
+      </a>
+     </p>
+     <p>
+      <a href="booking.html">
+       Đặt bàn
+      </a>
+     </p>
+     <p>
+      <a href="search.html">
+       Tìm kiếm
+      </a>
+     </p>
+    </div>
+    <div>
+     <h3>
+      Liên hệ
+     </h3>
+     <p>
+      123 Nguyễn Văn Linh, TP.HCM
+     </p>
+     <p>
+      028 1234 5678
+     </p>
+    </div>
+    <div>
+     <h3>
+      Giờ mở cửa
+     </h3>
+     <p>
+      10:00 - 22:00
+     </p>
+     <p>
+      Tất cả các ngày trong tuần
+     </p>
+    </div>
+   </div>
+  </footer>
+  <script>
+   // Truyền thông tin tìm bàn từ trang chủ sang trang đặt bàn.
+(function connectHomeBookingSearch(){
+  const form = document.getElementById('homeBookingSearch');
+  if (!form) return;
+  const date = document.getElementById('homeBookingDate');
+  const now = new Date();
+  const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+  date.min = today;
+  form.addEventListener('submit', function(event){
+    event.preventDefault();
+    const dateValue = date.value;
+    const timeValue = document.getElementById('homeBookingTime').value;
+    if (!dateValue || !timeValue) { alert('Anh vui lòng chọn ngày và giờ đặt bàn.'); return; }
+    if (dateValue < today) { alert('Ngày đặt bàn phải từ hôm nay trở đi.'); return; }
+    const params = new URLSearchParams({
+      date: dateValue,
+      time: timeValue,
+      guests: document.getElementById('homeGuestCount').value,
+      area: document.getElementById('homeArea').value
+    });
+    window.location.href = 'booking.html?' + params.toString();
+  });
+})();
+  </script>
+  <script>
+(function initFeaturedCarousel() {
+  const track = document.getElementById('featuredTrack');
+  const viewport = document.getElementById('featuredViewport');
+  const prev = document.getElementById('featuredPrev');
+  const next = document.getElementById('featuredNext');
+  const empty = document.getElementById('featuredEmpty');
+  if (!track || !viewport || !prev || !next) return;
+
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[ch]));
+  const money = value => new Intl.NumberFormat('vi-VN', {
+    style:'currency', currency:'VND', maximumFractionDigits:0
+  }).format(Number(value || 0));
+
+  function updateArrows() {
+    const max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    prev.disabled = viewport.scrollLeft <= 3;
+    next.disabled = viewport.scrollLeft >= max - 3;
+    const hasOverflow = max > 3;
+    prev.hidden = next.hidden = !hasOverflow;
+  }
+  function movePage(direction) {
+    viewport.scrollBy({ left: direction * viewport.clientWidth, behavior:'smooth' });
+  }
+  prev.addEventListener('click', () => movePage(-1));
+  next.addEventListener('click', () => movePage(1));
+  viewport.addEventListener('scroll', updateArrows, { passive:true });
+  window.addEventListener('resize', updateArrows);
+
+  fetch('backend/api/foods.php', { cache:'no-store' })
+    .then(response => {
+      if (!response.ok) throw new Error('Không tải được thực đơn');
+      return response.json();
+    })
+    .then(result => {
+      if (!result.success || !Array.isArray(result.data)) throw new Error('Dữ liệu món ăn không hợp lệ');
+      const featured = result.data.filter(food =>
+        Number(food.is_featured) === 1 && food.status === 'available'
+      );
+      if (!featured.length) {
+        track.innerHTML = '';
+        empty.hidden = false;
+        prev.hidden = next.hidden = true;
+        return;
+      }
+      track.innerHTML = featured.map(food => {
+        const image = food.image_path || 'uploads/foods/cahoi.jpg';
+        return `<article class="card food-card featured-food-card">
+          <img class="food-img" src="${escapeHTML(image)}" alt="${escapeHTML(food.name)}" loading="lazy"
+               onerror="this.src='uploads/foods/cahoi.jpg'">
+          <div class="card-body">
+            <h3>${escapeHTML(food.name)}</h3>
+            <p class="price">${money(food.price)}</p>
+            <a class="text-link featured-detail-link" href="food-detail.html?id=${encodeURIComponent(food.id)}">Xem chi tiết →</a>
+          </div>
+        </article>`;
+      }).join('');
+      track.querySelectorAll('.featured-food-card').forEach(card => {
+        const link = card.querySelector('.featured-detail-link');
+        const image = card.querySelector('.food-img');
+        const title = card.querySelector('h3');
+        [image,title].forEach(element => {
+          element.style.cursor = 'pointer';
+          element.addEventListener('click', () => { window.location.href = link.href; });
+        });
+      });
+      requestAnimationFrame(updateArrows);
+    })
+    .catch(error => {
+      console.error('Không thể tải món nổi bật:', error);
+      track.innerHTML = '<p class="featured-loading">Không thể tải món nổi bật. Vui lòng thử lại sau.</p>';
+      prev.hidden = next.hidden = true;
+    });
+})();
+  </script>
+  <script src="js/auth.js">
+  </script>
+ </body>
+</html>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Thanh toán
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container nav">
+    <a class="logo" href="index.html">
+     The Riverside
+     <small>
+      RESTAURANT
+     </small>
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Trang chủ
+     </a>
+     <a href="menu.html">
+      Thực đơn
+     </a>
+     <a href="search.html">
+      Tìm kiếm
+     </a>
+     <a href="booking.html">
+      Đặt bàn
+     </a>
+     <a href="profile.html">
+      Tài khoản
+     </a>
+    </nav>
+    <nav class="nav-btn">
+     <a class="btn btn-gold" href="register.php">
+      đăng ký
+     </a>
+     <a class="btn btn-outline" href="login.php">
+      đăng nhập
+     </a>
+    </nav>
+   </div>
+  </header>
+  <div class="page-head">
+   <h1>
+    Xác nhận thanh toán
+   </h1>
+  </div>
+  <main class="section">
+   <div class="container">
+    <div class="grid grid-2">
+     <div class="booking-box">
+      <h2>
+       Thông tin khách hàng
+      </h2>
+      <br/>
+      <div class="form-group">
+       <label>
+        Họ tên
+       </label>
+       <input autocomplete="off" class="input" id="customerName" name="customerName" placeholder="Nhập họ tên" type="text"/>
+      </div>
+      <div class="form-group">
+       <label for="tableLocation">
+        Địa chỉ / Bàn phục vụ
+       </label>
+       <input autocomplete="off" class="input" id="tableLocation" maxlength="200" placeholder="Nhập địa chỉ hoặc khu vực phục vụ" type="text"/>
+       <small id="locationHint" style="color:var(--muted)">
+        Nếu đã đặt bàn, thông tin bàn sẽ tự động điền tại đây. Nếu chưa đặt bàn, anh có thể tự nhập.
+       </small>
+      </div>
+      <div class="form-group">
+       <label for="customerPhone">
+        Số điện thoại
+       </label>
+       <input autocomplete="off" class="input" id="customerPhone" name="customerPhone" placeholder="Nhập số điện thoại" type="tel"/>
+      </div>
+      <h3>
+       Phương thức thanh toán
+      </h3>
+      <div class="payment-methods">
+       <label class="payment-option">
+        <input checked="" name="payment" type="radio" value="cod"/>
+        <span>
+         Tiền mặt
+        </span>
+       </label>
+       <label class="payment-option">
+        <input name="payment" type="radio" value="banking"/>
+        <span>
+         Ngân hàng
+        </span>
+       </label>
+       <label class="payment-option">
+        <input name="payment" type="radio" value="ewallet"/>
+        <span>
+         MoMo
+        </span>
+       </label>
+      </div>
+      <div id="demoPaymentPanel" style="display:none;margin-top:18px;padding:18px;border:1px solid var(--border,#e5e7eb);border-radius:14px;background:#fffdf8">
+       <h3 id="demoPaymentTitle" style="margin:0 0 8px">
+        QR thanh toán demo
+       </h3>
+       <p id="demoPaymentDescription" style="margin:0 0 14px;color:var(--muted)">
+        Mã QR minh họa, không dùng để chuyển tiền thật.
+       </p>
+       <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+        <img alt="QR thanh toán demo" height="190" id="demoPaymentQr" src="uploads/foods/qr-bank-demo.png" style="display:block;padding:8px;background:#fff;border:1px solid #eadfce;border-radius:10px;object-fit:contain" width="190"/>
+        <div style="min-width:180px;flex:1">
+         <p style="margin:0 0 8px">
+          Số tiền cần thanh toán
+         </p>
+         <strong id="demoPaymentAmount" style="font-size:24px;color:var(--gold,#b98937)">
+          0đ
+         </strong>
+         <p id="demoPaymentMethodNote" style="margin:10px 0 0;color:var(--muted);font-size:13px">
+          QR ngân hàng demo
+         </p>
+         <span style="display:inline-block;margin-top:10px;padding:5px 9px;border-radius:6px;background:#fff1d6;color:#8a5a12;font-size:12px;font-weight:700">
+          DEMO – KHÔNG PHẢI GIAO DỊCH THẬT
+         </span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="cart-total" style="width:100%;height:max-content">
+      <h2>
+       Đơn hàng
+      </h2>
+      <div id="checkoutItems">
+      </div>
+      <div class="checkout-promo" style="margin:18px 0;padding:16px;border:1px solid var(--border,#e5e7eb);border-radius:12px;background:#fffdf8">
+       <h3 style="margin:0 0 10px">
+        Mã ưu đãi
+       </h3>
+       <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input autocomplete="off" class="input" id="promotionCode" maxlength="50" placeholder="Nhập mã giảm giá" style="flex:1;min-width:150px;text-transform:uppercase" type="text"/>
+        <button class="btn btn-outline" id="applyPromotionBtn" style="cursor:pointer" type="button">
+         Áp dụng
+        </button>
+       </div>
+       <div id="availablePromotions" style="display:grid;gap:8px;margin-top:12px">
+       </div>
+       <p aria-live="polite" id="promotionMessage" role="status" style="margin:10px 0 0;font-size:14px">
+       </p>
+       <p id="promotionLoginPrompt" style="display:none;margin:8px 0 0;color:#8a5a12;font-size:14px">
+        Vui lòng
+        <a href="login.php?return=checkout.html" style="font-weight:700;color:#a66b13;text-decoration:underline">
+         đăng nhập
+        </a>
+        để sử dụng ưu đãi.
+       </p>
+      </div>
+      <div class="total-row">
+       <span>
+        Tạm tính
+       </span>
+       <b id="checkoutSubtotal">
+        0đ
+       </b>
+      </div>
+      <div class="total-row" id="discountRow" style="display:none;color:#16803c">
+       <span>
+        Giảm giá
+       </span>
+       <b id="checkoutDiscount">
+        -0đ
+       </b>
+      </div>
+      <div class="total-row total">
+       <span>
+        Tổng thanh toán
+       </span>
+       <b id="checkoutTotal">
+        0đ
+       </b>
+      </div>
+      <br/>
+      <button class="btn btn-gold" id="confirmOrderBtn" style="width:100%;text-align:center;border:0;cursor:pointer" type="button">
+       Xác nhận đặt hàng
+      </button>
+      <p id="checkoutMessage" role="alert" style="margin-top:10px;color:#b45309">
+      </p>
+     </div>
+    </div>
+   </div>
+  </main>
+  <script>
+   const checkoutBooking = JSON.parse(localStorage.getItem('pendingRestaurantBooking') || 'null');
+        const checkoutCart = JSON.parse(localStorage.getItem('restaurantCart') || '[]');
+        const checkoutMoney = value => Number(value || 0).toLocaleString('vi-VN') + 'đ';
+        const locationBox = document.getElementById('tableLocation');
+        const locationHint = document.getElementById('locationHint');
+        // Không tự điền từ localStorage ngay lập tức: phải xác minh phiên đăng nhập trước.
+        // Khách đã đăng xuất hoặc không có lượt đặt bàn đang chờ luôn phải tự nhập địa chỉ.
+        locationBox.value = '';
+        locationBox.placeholder = 'Nhập địa chỉ hoặc khu vực phục vụ';
+        locationHint.textContent = 'Nếu chưa đăng nhập hoặc không đặt bàn trước đó, vui lòng tự nhập địa chỉ/khu vực phục vụ.';
+
+        function formatBookingDate(dateValue) {
+            if (!dateValue) return '';
+            const parts = String(dateValue).split('-');
+            return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : String(dateValue);
+        }
+
+        function setBookingLocationForUser(user) {
+            if (!user || !user.loggedIn) {
+                locationBox.value = '';
+                locationBox.placeholder = 'Nhập địa chỉ hoặc khu vực phục vụ';
+                locationHint.textContent = 'Anh đã đăng xuất. Vui lòng tự nhập địa chỉ hoặc khu vực phục vụ.';
+                return;
+            }
+            if (checkoutBooking && checkoutBooking.table && checkoutBooking.area && checkoutBooking.date) {
+                // Chỉ tự điền khi khách đang đăng nhập và vừa đi từ quy trình đặt bàn sang đặt món.
+                locationBox.value = `${checkoutBooking.table} - ${checkoutBooking.area} - ${formatBookingDate(checkoutBooking.date)}`;
+                locationHint.textContent = 'Thông tin bàn đã đặt được tự động điền: số bàn - khu vực - ngày. Anh có thể chỉnh sửa nếu cần.';
+            } else {
+                locationBox.value = '';
+                locationBox.placeholder = 'Nhập địa chỉ hoặc khu vực phục vụ';
+                locationHint.textContent = 'Không có lượt đặt bàn trước đó. Vui lòng tự nhập địa chỉ hoặc khu vực phục vụ.';
+            }
+        }
+        const itemsBox = document.getElementById('checkoutItems');
+        let checkoutSum = 0;
+        if (checkoutCart.length) {
+            checkoutCart.forEach(item => {
+                const line = (Number(item.price) || 0) * (Number(item.quantity) || 1);
+                checkoutSum += line;
+                const row = document.createElement('div');
+                row.className = 'total-row';
+                const name = document.createElement('span');
+                name.textContent = (item.name || 'Món ăn') + ' × ' + (Number(item.quantity) || 1);
+                const price = document.createElement('b');
+                price.textContent = checkoutMoney(line);
+                row.append(name, price);
+                itemsBox.appendChild(row);
+            });
+        } else {
+            itemsBox.textContent = 'Giỏ hàng đang trống.';
+        }
+        let appliedPromotion = null;
+        let checkoutUser = { loggedIn: false };
+        const promotionLoginPrompt = document.getElementById('promotionLoginPrompt');
+        const goToLogin = () => { window.location.href = 'login.php?return=checkout.html'; };
+        const promotionCodeInput = document.getElementById('promotionCode');
+        const promotionMessage = document.getElementById('promotionMessage');
+        const applyPromotionBtn = document.getElementById('applyPromotionBtn');
+        const availablePromotionsBox = document.getElementById('availablePromotions');
+        const updateCheckoutTotals = (discount = 0) => {
+            document.getElementById('checkoutSubtotal').textContent = checkoutMoney(checkoutSum);
+            document.getElementById('checkoutDiscount').textContent = '-' + checkoutMoney(discount);
+            document.getElementById('discountRow').style.display = discount > 0 ? 'flex' : 'none';
+            document.getElementById('checkoutTotal').textContent = checkoutMoney(Math.max(0, checkoutSum - discount));
+        };
+        updateCheckoutTotals();
+
+        const demoPaymentPanel = document.getElementById('demoPaymentPanel');
+        const demoPaymentTitle = document.getElementById('demoPaymentTitle');
+        const demoPaymentDescription = document.getElementById('demoPaymentDescription');
+        const demoPaymentQr = document.getElementById('demoPaymentQr');
+        const demoPaymentAmount = document.getElementById('demoPaymentAmount');
+        const demoPaymentMethodNote = document.getElementById('demoPaymentMethodNote');
+
+        function updateDemoPayment() {
+            const method = document.querySelector('input[name="payment"]:checked')?.value || 'cod';
+            if (method === 'cod') {
+                demoPaymentPanel.style.display = 'none';
+                return;
+            }
+            demoPaymentPanel.style.display = 'block';
+            const amount = Math.max(0, checkoutSum - (Number(appliedPromotion?.discount_amount) || 0));
+            demoPaymentAmount.textContent = checkoutMoney(amount);
+            if (method === 'banking') {
+                demoPaymentTitle.textContent = 'QR thanh toán ngân hàng (DEMO)';
+                demoPaymentDescription.textContent = 'Mã QR ngân hàng minh họa để trình diễn giao diện. Không liên kết tài khoản ngân hàng và không nhận tiền thật.';
+                demoPaymentQr.src = 'uploads/foods/qr-bank-demo.png';
+                demoPaymentQr.alt = 'QR ngân hàng demo – không dùng chuyển tiền thật';
+                demoPaymentMethodNote.textContent = 'Nội dung QR: THE RIVERSIDE – BANK DEMO';
+            } else {
+                demoPaymentTitle.textContent = 'QR thanh toán MoMo (DEMO)';
+                demoPaymentDescription.textContent = 'Mã QR MoMo minh họa để trình diễn giao diện. Không liên kết ví MoMo và không nhận tiền thật.';
+                demoPaymentQr.src = 'uploads/foods/qr-momo-demo.png';
+                demoPaymentQr.alt = 'QR MoMo demo – không dùng thanh toán thật';
+                demoPaymentMethodNote.textContent = 'Nội dung QR: THE RIVERSIDE – MOMO DEMO';
+            }
+        }
+        document.querySelectorAll('input[name="payment"]').forEach(radio => radio.addEventListener('change', updateDemoPayment));
+
+        async function applyPromotion(code) {
+            if (!checkoutUser.loggedIn) {
+                promotionMessage.style.color = '#b45309';
+                promotionMessage.textContent = 'Bạn cần đăng nhập tài khoản trước khi sử dụng mã ưu đãi.';
+                promotionLoginPrompt.style.display = 'block';
+                return;
+            }
+            if (!code.trim()) {
+                promotionMessage.style.color = '#b45309';
+                promotionMessage.textContent = 'Vui lòng nhập mã ưu đãi.';
+                return;
+            }
+            applyPromotionBtn.disabled = true;
+            applyPromotionBtn.textContent = 'Đang kiểm tra...';
+            promotionMessage.textContent = '';
+            promotionLoginPrompt.style.display = 'none';
+            try {
+                const response = await fetch('backend/api/promotions_checkout.php', {
+                    method: 'POST', credentials: 'same-origin',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({code: code.trim().toUpperCase(), bookingId: checkoutBooking?.id || null, items: checkoutCart.map(item => ({id:Number(item.id), quantity:Number(item.quantity)||1}))})
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    if (response.status === 401 || result.loginRequired) {
+                        promotionMessage.textContent = 'Vui lòng đăng nhập để sử dụng mã ưu đãi.';
+                        promotionLoginPrompt.style.display = 'block';
+                        return;
+                    }
+                    throw new Error(result.message || 'Không thể áp dụng mã.');
+                }
+                appliedPromotion = result.promotion;
+                checkoutSum = Number(appliedPromotion.subtotal) || checkoutSum;
+                promotionCodeInput.value = appliedPromotion.code;
+                promotionMessage.style.color = '#16803c';
+                promotionMessage.textContent = 'Đã áp dụng ' + appliedPromotion.code + ' — tiết kiệm ' + checkoutMoney(appliedPromotion.discount_amount) + '.';
+                updateCheckoutTotals(appliedPromotion.discount_amount);
+                updateDemoPayment();
+            } catch (error) {
+                appliedPromotion = null;
+                updateCheckoutTotals();
+                updateDemoPayment();
+                promotionMessage.style.color = '#b45309';
+                promotionMessage.textContent = error.message;
+            } finally {
+                applyPromotionBtn.disabled = false;
+                applyPromotionBtn.textContent = 'Áp dụng';
+            }
+        }
+        applyPromotionBtn.addEventListener('click', () => applyPromotion(promotionCodeInput.value));
+        promotionCodeInput.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); applyPromotion(promotionCodeInput.value); } });
+        promotionCodeInput.addEventListener('input', () => {
+            if (appliedPromotion && promotionCodeInput.value.trim().toUpperCase() !== appliedPromotion.code) {
+                appliedPromotion = null; updateCheckoutTotals(); updateDemoPayment(); promotionMessage.textContent = 'Mã đã thay đổi. Hãy nhấn Áp dụng để kiểm tra lại.'; promotionMessage.style.color = '#b45309';
+            }
+        });
+        async function loadAvailablePromotions() {
+            try {
+                const sessionResponse = await fetch('backend/api/session.php', {credentials:'same-origin', cache:'no-store'});
+                if (sessionResponse.ok) checkoutUser = await sessionResponse.json();
+                promotionLoginPrompt.style.display = checkoutUser.loggedIn ? 'none' : 'block';
+                if (!checkoutUser.loggedIn) {
+                    promotionMessage.style.color = '#8a5a12';
+                    promotionMessage.textContent = 'Đăng nhập tài khoản để áp dụng mã giảm giá và lưu ưu đãi vào lịch sử của bạn.';
+                }
+                const response = await fetch('backend/api/promotions_list.php', {credentials:'same-origin', cache:'no-store'});
+                if (!response.ok) return;
+                const result = await response.json();
+                if (!result.success || !Array.isArray(result.promotions)) return;
+                checkoutUser.loggedIn = Boolean(result.loggedIn);
+                result.promotions.forEach(p => {
+                    const card = document.createElement('div');
+                    card.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px dashed #d6b779;border-radius:9px;background:#fff';
+                    const info = document.createElement('div');
+                    const code = document.createElement('strong'); code.textContent = p.code;
+                    const detail = document.createElement('small'); detail.style.cssText = 'display:block;color:#6b7280;margin-top:3px';
+                    detail.textContent = p.discount_type === 'percent' ? 'Giảm ' + Number(p.discount_value) + '%' + (p.max_discount ? ', tối đa ' + checkoutMoney(p.max_discount) : '') : 'Giảm ' + checkoutMoney(p.discount_value);
+                    const condition = document.createElement('small'); condition.style.cssText = 'display:block;color:#6b7280'; condition.textContent = 'Đơn từ ' + checkoutMoney(p.min_order_amount);
+                    info.append(code, detail, condition);
+                    const choose = document.createElement('button'); choose.type = 'button'; choose.className = 'btn btn-outline'; choose.textContent = 'Chọn'; choose.style.cssText = 'padding:7px 12px;cursor:pointer';
+                    choose.addEventListener('click', () => {
+                        if (!checkoutUser.loggedIn) {
+                            promotionMessage.style.color = '#b45309';
+                            promotionMessage.textContent = 'Bạn cần đăng nhập để sử dụng mã ' + p.code + '.';
+                            promotionLoginPrompt.style.display = 'block';
+                            return;
+                        }
+                        promotionCodeInput.value = p.code; applyPromotion(p.code);
+                    });
+                    card.append(info, choose); availablePromotionsBox.appendChild(card);
+                });
+                if (checkoutBooking && checkoutBooking.specialOfferEligible && checkoutBooking.specialOfferCode === 'HAPPYHOUR15') {
+                    const banner = document.createElement('p');
+                    banner.style.cssText = 'margin:10px 0;padding:10px 12px;background:#f2faef;border:1px solid #b8d5ae;border-radius:8px;color:#27632a;font-size:13px';
+                    banner.textContent = 'Ưu đãi đặt bàn 17:00–19:00 đủ điều kiện: mã HAPPYHOUR15 sẽ tự động áp dụng.';
+                    availablePromotionsBox.prepend(banner);
+                    if (checkoutUser.loggedIn) await applyPromotion('HAPPYHOUR15');
+                    else {
+                        promotionMessage.style.color = '#8a5a12';
+                        promotionMessage.textContent = 'Anh đã đủ điều kiện ưu đãi 15%. Vui lòng đăng nhập để tự động áp dụng mã.';
+                        promotionLoginPrompt.style.display = 'block';
+                    }
+                }
+            } catch (error) { console.warn('Không tải được danh sách ưu đãi:', error); }
+        }
+        loadAvailablePromotions();
+        const customerName = document.getElementById('customerName');
+        const customerPhone = document.getElementById('customerPhone');
+        // Tuyệt đối không tự điền bất kỳ thông tin khách hàng nào từ lượt đặt bàn
+        // hoặc localStorage trước khi xác minh phiên đăng nhập.
+        if (customerName) customerName.value = '';
+        if (customerPhone) customerPhone.value = '';
+        locationBox.value = '';
+
+        // Nếu đã đăng nhập, lấy thông tin mới nhất từ tài khoản trong PHP session.
+        fetch('backend/api/session.php', {
+            method: 'GET',
+            credentials: 'same-origin',
+            cache: 'no-store'
+        })
+        .then(response => {
+            if (!response.ok) throw new Error('Không thể tải thông tin tài khoản');
+            return response.json();
+        })
+        .then(user => {
+            // Trạng thái đăng nhập là điều kiện bắt buộc để tự điền thông tin bàn.
+            setBookingLocationForUser(user);
+            if (!user.loggedIn) {
+                // Khách chưa đăng nhập: để trống toàn bộ trường, kể cả dữ liệu
+                // có sẵn trong pendingRestaurantBooking hoặc do trình duyệt autofill.
+                if (customerName) customerName.value = '';
+                if (customerPhone) customerPhone.value = '';
+                locationBox.value = '';
+                customerName?.setAttribute('autocomplete', 'off');
+                customerPhone?.setAttribute('autocomplete', 'off');
+                return;
+            }
+            if (customerName && user.name) customerName.value = user.name;
+            if (customerPhone && user.phone) customerPhone.value = user.phone;
+        })
+        .catch(error => {
+            // Nếu không xác minh được phiên đăng nhập thì không lấy dữ liệu bàn từ localStorage.
+            setBookingLocationForUser({loggedIn:false});
+            if (customerName) customerName.value = '';
+            if (customerPhone) customerPhone.value = '';
+            locationBox.value = '';
+            console.warn('Không thể tự động điền thông tin khách hàng:', error);
+        });
+        const confirmButton = document.getElementById('confirmOrderBtn');
+        const checkoutMessage = document.getElementById('checkoutMessage');
+        function updateConfirmButtonLabel() {
+            const method = document.querySelector('input[name="payment"]:checked')?.value || 'cod';
+            confirmButton.textContent = method === 'cod' ? 'Xác nhận đặt hàng' : 'Tạo đơn hàng thanh toán demo';
+        }
+        document.querySelectorAll('input[name="payment"]').forEach(radio => radio.addEventListener('change', updateConfirmButtonLabel));
+        updateConfirmButtonLabel();
+        updateDemoPayment();
+
+        confirmButton.addEventListener('click', async () => {
+            const locationText = locationBox.value.trim();
+            const name = customerName.value.trim();
+            const phone = customerPhone.value.trim();
+
+            if (!name) {
+                checkoutMessage.textContent = 'Vui lòng nhập họ tên.';
+                customerName.focus();
+                return;
+            }
+            if (!phone) {
+                checkoutMessage.textContent = 'Vui lòng nhập số điện thoại.';
+                customerPhone.focus();
+                return;
+            }
+            if (!locationText) {
+                checkoutMessage.textContent = 'Vui lòng nhập địa chỉ hoặc bàn/khu vực phục vụ.';
+                locationBox.focus();
+                return;
+            }
+            if (!checkoutCart.length) {
+                checkoutMessage.textContent = 'Giỏ hàng đang trống. Vui lòng chọn món trước khi đặt hàng.';
+                return;
+            }
+
+            confirmButton.disabled = true;
+            confirmButton.textContent = 'Đang lưu đơn hàng...';
+            checkoutMessage.textContent = '';
+
+            try {
+                const response = await fetch('backend/api/orders_create.php', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        customerName: name,
+                        customerPhone: phone,
+                        serviceLocation: locationText,
+                        paymentMethod: document.querySelector('input[name="payment"]:checked')?.value || 'cod',
+                        items: checkoutCart.map(item => ({
+                            id: Number(item.id),
+                            quantity: Number(item.quantity) || 1
+                        })),
+                        promotionCode: appliedPromotion ? appliedPromotion.code : null,
+                        bookingId: checkoutBooking?.id || null
+                    })
+                });
+
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'Không thể lưu đơn hàng.');
+                }
+
+                // Máy chủ đã ghi lịch sử sử dụng mã; mã này sẽ không còn xuất hiện trong danh sách ưu đãi của tài khoản ở lần checkout tiếp theo.
+                // Chỉ xóa giỏ hàng sau khi máy chủ xác nhận đã commit vào MySQL.
+                localStorage.setItem('lastRestaurantOrder', JSON.stringify(result.order));
+                localStorage.removeItem('restaurantCart');
+                localStorage.removeItem('pendingRestaurantBooking');
+                window.location.href = 'order-success.html';
+            } catch (error) {
+                checkoutMessage.textContent = error.message || 'Có lỗi xảy ra. Vui lòng thử lại.';
+                confirmButton.disabled = false;
+                updateConfirmButtonLabel();
+            }
+        });
+  </script>
+  <footer class="footer">
+   <div class="container footer-grid">
+    <div>
+     <div class="logo" style="color:white">
+      The Riverside
+      <small>
+       RESTAURANT
+      </small>
+     </div>
+     <p>
+      Không gian ẩm thực hiện đại,
+                    phục vụ những món ăn được chọn lọc
+                    từ nguyên liệu tươi ngon.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Khám phá
+     </h3>
+     <p>
+      <a href="menu.html">
+       Thực đơn
+      </a>
+     </p>
+     <p>
+      <a href="booking.html">
+       Đặt bàn
+      </a>
+     </p>
+     <p>
+      <a href="search.html">
+       Tìm kiếm
+      </a>
+     </p>
+    </div>
+    <div>
+     <h3>
+      Liên hệ
+     </h3>
+     <p>
+      123 Nguyễn Văn Linh, TP.HCM
+     </p>
+     <p>
+      028 1234 5678
+     </p>
+    </div>
+    <div>
+     <h3>
+      Giờ mở cửa
+     </h3>
+     <p>
+      10:00 - 22:00
+     </p>
+     <p>
+      Tất cả các ngày trong tuần
+     </p>
+    </div>
+   </div>
+  </footer>
+  <script src="js/auth.js">
+  </script>
+ </body>
+</html>

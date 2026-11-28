@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Đặt cọc giữ bàn | The Riverside
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/pages/deposit.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container nav">
+    <a class="logo" href="index.html">
+     The Riverside
+     <small>
+      RESTAURANT
+     </small>
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Trang chủ
+     </a>
+     <a href="menu.html">
+      Thực đơn
+     </a>
+     <a href="search.html">
+      Tìm kiếm
+     </a>
+     <a href="booking.html">
+      Đặt bàn
+     </a>
+     <a href="profile.html">
+      Tài khoản
+     </a>
+    </nav>
+    <nav class="nav-btn">
+     <a class="btn btn-gold" href="register.php">
+      Đăng ký
+     </a>
+     <a class="btn btn-outline" href="login.php?return=deposit.html">
+      Đăng nhập
+     </a>
+    </nav>
+   </div>
+  </header>
+  <div class="page-head">
+   <h1>
+    Đặt cọc giữ bàn
+   </h1>
+   <p>
+    Hoàn tất bước đặt cọc để gửi yêu cầu giữ chỗ
+   </p>
+  </div>
+  <main class="section">
+   <div class="container">
+    <div class="deposit-card" hidden="" id="missingBooking">
+     <h2>
+      Không tìm thấy thông tin đặt bàn
+     </h2>
+     <p>
+      Anh hãy quay lại trang đặt bàn và nhập thông tin trước.
+     </p>
+     <br/>
+     <a class="btn btn-gold" href="booking.html">
+      Quay lại đặt bàn
+     </a>
+    </div>
+    <div class="deposit-layout" id="depositContent">
+     <section class="deposit-card">
+      <h2>
+       Thông tin đặt bàn
+      </h2>
+      <div class="summary-row">
+       <span>
+        Mã đặt bàn
+       </span>
+       <strong id="bookingId">
+        —
+       </strong>
+      </div>
+      <div class="summary-row">
+       <span>
+        Khách hàng
+       </span>
+       <strong id="bookingName">
+        —
+       </strong>
+      </div>
+      <div class="summary-row">
+       <span>
+        Thời gian
+       </span>
+       <strong id="bookingDateTime">
+        —
+       </strong>
+      </div>
+      <div class="summary-row">
+       <span>
+        Số khách
+       </span>
+       <strong id="bookingGuests">
+        —
+       </strong>
+      </div>
+      <div class="summary-row">
+       <span>
+        Khu vực / Bàn
+       </span>
+       <strong id="bookingTable">
+        —
+       </strong>
+      </div>
+      <div class="summary-row">
+       <span>
+        Tiền cọc giữ bàn
+       </span>
+       <strong>
+        100.000đ
+       </strong>
+      </div>
+      <a class="text-link" href="booking.html">
+       ← Sửa thông tin đặt bàn
+      </a>
+     </section>
+     <section class="deposit-card">
+      <h2>
+       Thanh toán tiền cọc
+      </h2>
+      <div class="status-line">
+       ● Trạng thái: Chờ thanh toán / xác minh
+      </div>
+      <p>
+       Khoản cọc cần thanh toán
+      </p>
+      <div class="deposit-amount">
+       100.000đ
+      </div>
+      <div class="demo-qr" style="border:0;background:transparent;padding:0">
+       <img alt="Mã QR ủng hộ" src="uploads/foods/qr-bank-demo.png" style="display:block;width:210px;height:210px;object-fit:contain;margin:auto"/>
+      </div>
+      <button class="btn btn-gold" id="demoPay" style="width:100%;margin-top:10px" type="button">
+       Xác nhận đã đặt cọc
+      </button>
+      <p id="paymentMessage" role="status" style="margin-top:15px">
+      </p>
+      <div class="notice" hidden="" id="loginNotice">
+       Vui lòng đăng nhập để xác nhận đặt cọc.
+       <a class="text-link" href="login.php" id="depositLoginLink">
+        Đăng nhập ngay
+       </a>
+      </div>
+     </section>
+    </div>
+   </div>
+  </main>
+  <footer class="footer">
+   <div class="container footer-grid">
+    <div>
+     <div class="logo" style="color:white">
+      The Riverside
+      <small>
+       RESTAURANT
+      </small>
+     </div>
+     <p>
+      Không gian ẩm thực hiện đại, phục vụ những món ăn được chọn lọc từ nguyên liệu tươi ngon.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Khám phá
+     </h3>
+     <p>
+      <a href="menu.html">
+       Thực đơn
+      </a>
+     </p>
+     <p>
+      <a href="booking.html">
+       Đặt bàn
+      </a>
+     </p>
+    </div>
+    <div>
+     <h3>
+      Liên hệ
+     </h3>
+     <p>
+      123 Nguyễn Văn Linh, TP.HCM
+     </p>
+     <p>
+      028 1234 5678
+     </p>
+    </div>
+    <div>
+     <h3>
+      Giờ mở cửa
+     </h3>
+     <p>
+      10:00 - 22:00
+     </p>
+    </div>
+   </div>
+  </footer>
+  <script>
+   let booking;try{booking=JSON.parse(localStorage.getItem('pendingRestaurantBooking')||'null')}catch(e){booking=null}if(!booking){document.getElementById('depositContent').hidden=true;document.getElementById('missingBooking').hidden=false}else{document.getElementById('bookingId').textContent=booking.id;document.getElementById('bookingName').textContent=booking.name;document.getElementById('bookingDateTime').textContent=booking.date+' '+booking.time;document.getElementById('bookingGuests').textContent=booking.guests+' người';document.getElementById('bookingTable').textContent=booking.area+' / '+booking.table}
+const loginNotice=document.getElementById('loginNotice');
+const loginLink=document.getElementById('depositLoginLink');
+if (booking && booking.code) loginLink.href='login.php?return=deposit.html&booking='+encodeURIComponent(booking.code);
+async function isLoggedIn(){
+ try{
+  const r=await fetch('backend/api/session.php',{credentials:'same-origin',cache:'no-store'});
+  if(!r.ok) return false;
+  const data=await r.json();
+  return !!data.loggedIn;
+ }catch(e){return false;}
+}
+document.getElementById('demoPay').addEventListener('click',async()=>{
+ const message=document.getElementById('paymentMessage');
+ if(!booking){message.textContent='Không có thông tin đặt bàn.';return}
+ if(!(await isLoggedIn())){
+  loginNotice.hidden=false;
+  message.textContent='Anh cần đăng nhập trước khi xác nhận đặt cọc. Sau khi đăng nhập, website sẽ quay lại đơn đặt bàn này.';
+  return;
+ }
+ loginNotice.hidden=true;
+ const button=document.getElementById('demoPay');button.disabled=true;button.textContent='Đang cập nhật...';
+ try{
+  const response=await fetch('backend/api/booking_payment_demo.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookingCode:booking.code})});
+  const result=await response.json();
+  if(!response.ok||!result.success){ if(response.status===401){loginNotice.hidden=false;loginLink.href='login.php?return=deposit.html&booking='+encodeURIComponent(booking.code);} throw new Error(result.message||'Không thể cập nhật đặt cọc.'); }
+  booking.status='confirmed';booking.deposit_status='paid';booking.depositPaid=true;
+  localStorage.setItem('pendingRestaurantBooking',JSON.stringify(booking));
+  document.querySelector('.status-line').textContent='● Trạng thái: Đã ghi nhận đặt cọc (mô phỏng)';
+  message.innerHTML='Đặt bàn thành công! Đang chuyển đến lịch sử đặt bàn...';
+  setTimeout(()=>{ window.location.href='booking-history.html'; }, 900);
+ }catch(e){message.textContent=e.message;button.disabled=false;button.textContent='Xác nhận đã đặt cọc'}
+});
+  </script>
+  <script src="js/auth.js">
+  </script>
+ </body>
+</html>

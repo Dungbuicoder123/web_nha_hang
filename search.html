@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Tìm kiếm
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container nav">
+    <a class="logo" href="index.html">
+     The Riverside
+     <small>
+      RESTAURANT
+     </small>
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Trang chủ
+     </a>
+     <a href="menu.html">
+      Thực đơn
+     </a>
+     <a href="search.html">
+      Tìm kiếm
+     </a>
+     <a href="booking.html">
+      Đặt bàn
+     </a>
+     <a href="profile.html">
+      Tài khoản
+     </a>
+    </nav>
+    <nav class="nav-btn">
+     <a class="btn btn-gold" href="register.php">
+      đăng ký
+     </a>
+     <a class="btn btn-outline" href="login.php">
+      đăng nhập
+     </a>
+     <nav>
+     </nav>
+    </nav>
+   </div>
+  </header>
+  <div class="page-head">
+   <h1>
+    Tìm kiếm món ăn
+   </h1>
+  </div>
+  <main class="section">
+   <div class="container">
+    <div class="filters">
+     <input aria-label="Từ khóa tìm món ăn" class="input" id="searchKeyword" placeholder="Từ khóa: bò, cá hồi, hải sản..." type="search"/>
+     <select aria-label="Lọc theo danh mục" class="select" id="searchCategory">
+      <option value="">
+       Tất cả danh mục
+      </option>
+     </select>
+     <select aria-label="Lọc theo giá" class="select" id="searchPrice">
+      <option value="">
+       Tất cả mức giá
+      </option>
+      <option value="under200">
+       Dưới 200.000đ
+      </option>
+      <option value="200to500">
+       200.000 - 500.000đ
+      </option>
+      <option value="over500">
+       Trên 500.000đ
+      </option>
+     </select>
+     <select aria-label="Rating" class="select" id="searchRating">
+      <option value="">Tất cả đánh giá</option>
+      <option value="4">4 sao trở lên</option>
+      <option value="3">3 sao trở lên</option>
+      <option value="2">2 sao trở lên</option>
+      <option value="1">1 sao trở lên</option>
+      <option value="unrated">Chưa có đánh giá</option>
+     </select>
+    </div>
+    <h3 id="searchResultCount" role="status" style="margin-bottom:20px">
+     Đang tải món ăn...
+    </h3>
+    <div class="grid grid-3" id="searchResults">
+    </div>
+    <script>
+     const keywordInput=document.getElementById('searchKeyword');
+const categorySelect=document.getElementById('searchCategory');
+const priceSelect=document.getElementById('searchPrice');
+const ratingSelect=document.getElementById('searchRating');
+const resultCount=document.getElementById('searchResultCount');
+const resultsGrid=document.getElementById('searchResults');
+// Nhận danh mục được truyền từ thẻ danh mục ở trang chủ và điền vào ô tìm kiếm.
+const initialKeyword=new URLSearchParams(window.location.search).get('keyword');
+if(initialKeyword) keywordInput.value=initialKeyword;
+let searchFoods=[];
+const formatPrice=value=>new Intl.NumberFormat('vi-VN').format(Number(value)||0)+'đ';
+const imagePath=path=>path||'uploads/foods/monchinh.jpg';
+function renderSearchResults(){
+ const keyword=keywordInput.value.trim().toLocaleLowerCase('vi');
+ const category=categorySelect.value;
+ const priceRange=priceSelect.value;
+ const ratingFilter=ratingSelect.value;
+ const filtered=searchFoods.filter(food=>{
+  const text=[food.name,food.description,food.category].some(value=>String(value||'').toLocaleLowerCase('vi').includes(keyword));
+  const categoryMatch=!category||String(food.category_id)===category;
+  const price=Number(food.price)||0;
+  const priceMatch=!priceRange||(priceRange==='under200'&&price<200000)||(priceRange==='200to500'&&price>=200000&&price<=500000)||(priceRange==='over500'&&price>500000);
+  const avg=Number(food.average_rating)||0;
+  const ratingMatch=!ratingFilter||(ratingFilter==='unrated'?Number(food.rating_count)===0:avg>=Number(ratingFilter));
+  return text&&categoryMatch&&priceMatch&&ratingMatch;
+ });
+ resultsGrid.replaceChildren();
+ resultCount.textContent=`Kết quả tìm kiếm: ${filtered.length} món`;
+ if(!filtered.length){resultsGrid.innerHTML='<p>Không tìm thấy món ăn phù hợp.</p>';return;}
+ filtered.forEach(food=>{
+  const card=document.createElement('article');card.className='card food-card';
+  const imgLink=document.createElement('a');imgLink.href='food-detail.html?id='+encodeURIComponent(food.id);
+  const img=document.createElement('img');img.className='food-img';img.src=imagePath(food.image_path);img.alt=food.name;img.loading='lazy';img.onerror=()=>{img.onerror=null;img.src='uploads/foods/monchinh.jpg';};imgLink.append(img);
+  const body=document.createElement('div');body.className='card-body';
+  const categoryLabel=document.createElement('small');categoryLabel.textContent=food.category||'Chưa phân loại';
+  const title=document.createElement('h3');const titleLink=document.createElement('a');titleLink.href='food-detail.html?id='+encodeURIComponent(food.id);titleLink.textContent=food.name;titleLink.style.color='inherit';titleLink.style.textDecoration='none';title.append(titleLink);
+  const price=document.createElement('p');price.className='price';price.textContent=formatPrice(food.price);
+  const rating=document.createElement('p');rating.className='food-rating-summary';const avg=Number(food.average_rating)||0;rating.textContent=avg>0?`★ ${avg.toFixed(1)} / 5 · ${Number(food.rating_count)||0} đánh giá`:'☆ Chưa có đánh giá';
+  body.append(categoryLabel,title,price,rating);card.append(imgLink,body);resultsGrid.append(card);
+ });
+}
+async function loadSearchFoods(){
+ try{
+  const response=await fetch('backend/api/foods.php',{cache:'no-store'});const result=await response.json();
+  if(!response.ok||!result.success)throw new Error('API món ăn không thành công');
+  searchFoods=result.data||[];
+  const categories=[...new Map(searchFoods.filter(f=>f.category_id&&f.category).map(f=>[String(f.category_id),{id:f.category_id,name:f.category}])).values()];
+  categories.forEach(category=>{const option=document.createElement('option');option.value=category.id;option.textContent=category.name;categorySelect.append(option);});
+  renderSearchResults();
+ }catch(error){resultCount.textContent='Không thể tải danh sách món ăn. Vui lòng kiểm tra kết nối CSDL.';console.error(error);}
+}
+[keywordInput,categorySelect,priceSelect,ratingSelect].forEach(control=>control.addEventListener('input',renderSearchResults));
+loadSearchFoods();
+    </script>
+   </div>
+  </main>
+  <footer class="footer">
+   <div class="container footer-grid">
+    <div>
+     <div class="logo" style="color:white">
+      The Riverside
+      <small>
+       RESTAURANT
+      </small>
+     </div>
+     <p>
+      Không gian ẩm thực hiện đại, phục vụ những món ăn được chọn lọc từ nguyên liệu tươi ngon.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Khám phá
+     </h3>
+     <p>
+      <a href="menu.html">
+       Thực đơn
+      </a>
+     </p>
+     <p>
+      <a href="booking.html">
+       Đặt bàn
+      </a>
+     </p>
+     <p>
+      <a href="search.html">
+       Tìm kiếm
+      </a>
+     </p>
+    </div>
+    <div>
+     <h3>
+      Liên hệ
+     </h3>
+     <p>
+      123 Nguyễn Văn Linh, TP.HCM
+     </p>
+     <p>
+      028 1234 5678
+     </p>
+    </div>
+    <div>
+     <h3>
+      Giờ mở cửa
+     </h3>
+     <p>
+      10:00 - 22:00
+     </p>
+     <p>
+      Tất cả các ngày trong tuần
+     </p>
+    </div>
+   </div>
+  </footer>
+  <script src="js/auth.js">
+  </script>
+ </body>
+</html>
